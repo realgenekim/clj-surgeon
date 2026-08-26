@@ -163,3 +163,58 @@ These options compound without coupling:
 one manifest  x  precise caller proof  x  warm formatter
 fewer turns      less review entropy      lower apply latency
 ```
+
+## Tabletop: Measured Baseline and Projected Win
+
+The baseline separates measured tool wall from unmeasured agent review time:
+
+```text
+MEASURED DIRECT TOOL WALL
+0.00 s  manifest 0.42 s                 apply 12.57 s             12.99 s
+  |----------|---------------- formatter 12.06 s --------------------|
+             |-------------------------------- structural 0.51 s ----|
+
+UNMEASURED REVIEW WORK
+             1 true caller + 28 false-positive decisions
+```
+
+Let `D` be the time to inspect and decide one caller candidate, `S` be one
+batched semantic-query wall time, and `A` be all other task wall time.
+
+```text
+current
+A -- manifest 0.42 -- review 29D -- apply 12.57 ---------------- done
+
+semantic precision only
+A -- manifest 0.42 -- semantic S -- review D -- apply 12.57 ----- done
+saving = 28D - S
+
+pinned formatter only (projection)
+A -- manifest 0.42 -- review 29D -- apply about 0.63 ------------- done
+saving about 11.94 s
+
+compound (projection)
+A -- manifest 0.42 -- semantic S -- review D -- apply about 0.63  done
+saving about 11.94 s + 28D - S
+```
+
+The projected direct tool wall with a pinned formatter entrance is about
+1.05 s, versus the measured 12.99 s, or approximately 12.4 times faster. This
+is not a complete-turn forecast because `A`, `D`, and semantic-query latency on
+the frozen extraction cohort have not yet been measured.
+
+Historical semantic measurements show both upside and variance: 3.029 s cold
+and 0.006 s hot in one cohort, versus a 25.291 s median and 45% timeout rate in
+an older degraded cohort. The semantic experiment continues only with 100%
+caller recall, exact enclosing-owner/source-anchor attribution, at least 80%
+fewer review items, no additional agent turn, and no timeout in the benchmark
+cohort. A zero-caller result remains non-authoritative without explicit complete
+provider coverage.
+
+The pinned formatter entrance continues only if it resolves a repository-
+declared exact package and integrity, is byte-identical across the frozen
+Clojure corpus, uses no mutable cache path or network during apply, keeps apply
+p50 at or below 1.5 s and p95 at or below 2 s, and still fails before source
+publication. Test a persistent worker only if it is at least twice as fast as
+that safe pinned entrance and passes crash, restart, version, concurrency, and
+1,000-request memory-soak gates.
