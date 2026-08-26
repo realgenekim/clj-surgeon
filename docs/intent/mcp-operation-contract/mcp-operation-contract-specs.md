@@ -52,6 +52,26 @@ tests witness the requirement.
 - [x] **MCP-OP-EDIT-004**: When a root-scoped EDN edit succeeds, clj-surgeon shall parse and read back every future file and preserve all bytes outside the exact replaced subtrees, including comments and metadata.
 - [x] **MCP-OP-EDIT-005**: When a compact Clojure edit uses `within.namespace=true`, clj-surgeon shall resolve the file's unique namespace form without requiring the caller to repeat its name, and shall refuse before writing if that owner is not unique.
 
+## Read Selector Recovery
+
+- [D] **MCP-OP-READ-DIAG-001**: When a `forms` request cannot select each requested owner exactly, clj-surgeon shall report the failed stage, request identity, file, and each failed owner. It shall include failure kinds, exact match counts, available-owner count, source hash, and bounded-presentation counts without source bodies.
+- [D] **MCP-OP-READ-DIAG-002**: When clj-surgeon summarizes a selector refusal, it shall name the failed request, file, and owner and disclose hypothesis truncation. It shall label the first suggestion as a hypothesis only and require the caller to choose one exact owner and retry.
+- [D] **MCP-OP-READ-HYP-001**: When selector recovery ranks possible owners, clj-surgeon shall rank the complete available-owner universe independently for each failed owner and publish each returned candidate with its rank, evidence basis, and `authority=false`.
+- [D] **MCP-OP-READ-HYP-002**: When the hypothesis presentation exceeds its bound, clj-surgeon shall report available, returned, and omitted counts. It shall not use presentation evidence as selection authority.
+
+## Deferred Read Mission Surface
+
+- [D] **MCP-OP-READ-AUTH-001**: If one declared exact relation over the complete frozen candidate universe proves one correction, clj-surgeon shall publish its inputs, owner, cardinality, and snapshot evidence as authority. Otherwise, it shall publish no authority.
+- [D] **MCP-OP-READ-GUARD-001**: When an inspect request supplies frozen file-hash guards, clj-surgeon shall compare every captured canonical snapshot with its declared hash before request evaluation and shall refuse the complete read on any mismatch.
+- [D] **MCP-OP-READ-RETRY-001**: When one selector failure has exact authority and no other request fails, clj-surgeon shall return one schema-valid next call. It shall change only the proved selector and bind every requested file to its frozen hash.
+- [D] **MCP-OP-READ-RETRY-002**: If correction authority is absent, non-unique, stale, or accompanied by another failure, clj-surgeon shall omit the executable next call. It shall keep `ok=false` and `read_complete=false` and return no ordinary successful results.
+- [D] **MCP-OP-READ-RESOLVE-001**: When one explicit clue resolves exactly one owner in a frozen snapshot, clj-surgeon shall return that owner and its proof trace. Exact clues are literals, containing lines, declared aliases, or fully qualified owners.
+- [D] **MCP-OP-READ-RESOLVE-002**: If an explicit resolution clue matches zero or multiple owners, clj-surgeon shall refuse without choosing an owner.
+- [D] **MCP-OP-READ-CONT-001**: When one selector-local failure interrupts a batch, clj-surgeon shall preserve completed sibling evidence in a snapshot-bound continuation outside ordinary successful results.
+- [D] **MCP-OP-READ-CONT-002**: If schema, path, parse, snapshot, or output-budget validation fails, clj-surgeon shall return no continuation or partial successful evidence.
+- [D] **MCP-OP-READ-MISSION-001**: When a caller supplies a declarative read-question graph, clj-surgeon shall reuse frozen snapshots and owner selections while enforcing the declared evidence budget.
+- [D] **MCP-OP-READ-MISSION-002**: When a declarative read mission completes, clj-surgeon shall return guard-ready source anchors without granting write authority or inventing replacement text.
+
 ## Misreadings and Boundaries
 
 | Intent | Plausible wrong reading to prevent | Boundary examples |
@@ -79,6 +99,10 @@ tests witness the requirement.
 | `MCP-OP-TRACE-003` | Marking a spec implemented is documentation enough even when code or test linkage disappeared. | Missing code annotation; missing direct test; helper-only annotation. |
 | `MCP-OP-TRACE-004` | Deferred intent must carry placeholder code or a skipped test to satisfy traceability. | No witnesses; accidental witness to deferred ID; transition from deferred to active gap. |
 | `MCP-OP-ORACLE-001` | Keeping a Prolog file in the repository is sufficient even if the normal suite never runs it. | Missing `swipl`; expected-fail case begins succeeding; oracle command exits nonzero. |
+| `MCP-OP-READ-DIAG-001` | One aggregate candidate list is enough even when several owners failed, or source bodies should accompany the refusal. | One missing owner; several missing owners; ambiguous duplicate owner; successful siblings before failure. |
+| `MCP-OP-READ-DIAG-002` | Structured evidence is sufficient when the visible summary says only `correct_request`. | Missing owner in a large test file; candidate list truncated; no useful lexical hypothesis. |
+| `MCP-OP-READ-HYP-001` | The highest-ranked owner can be selected automatically because the list is deterministic. | One-character typo; semantic paraphrase; one candidate; tied candidates; candidate input permutation. |
+| `MCP-OP-READ-HYP-002` | A top-ten presentation is the complete candidate universe, or a score gap proves intent. | Eleven or more owners; intended owner at rank ten; intended owner outside the bound; one displayed candidate from many available owners. |
 
 ## Deferred Surface
 
@@ -86,3 +110,8 @@ Transport-level exception envelopes, cancellation, deadlines, queue time,
 correlation IDs, internal phase telemetry, and CLI/MCP receipt convergence are
 outside these requirements. They require their own reviewed intent before this
 leaf expands to cover them.
+
+Exact read correction authority, hash-guarded retries, successful-sibling
+continuations, explicit clue resolution, and declarative read missions remain
+deferred until the stateless selector-evidence slice has clean-context and field
+evidence.
