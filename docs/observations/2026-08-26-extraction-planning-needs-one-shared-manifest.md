@@ -128,6 +128,21 @@ quoted-Var evidence. Keep structural text candidates as discovery evidence,
 never selection authority. Treat zero callers as authoritative only when the
 result names provider and index coverage.
 
+The exact current cause is smaller: `extract/compile-plan` admits a workspace
+file when its raw source contains any extracted simple name as a substring.
+Before paying for semantics, parse candidate namespace forms and surface exact
+fully-qualified, alias-qualified, and explicitly referred symbols as a
+high-precision subset. Preserve the complete substring set as audit evidence;
+the subset does not authorize omission.
+
+The current semantic client resolves one Var per provider call. Do not turn a
+15-form extraction into 15 semantic boundaries. Add authority only after the
+provider supports one complete batch whose requested and returned subject sets,
+source definition hashes, reference file hashes, and LSP session all match the
+frozen workspace snapshot. Missing or extra subjects, mixed sessions, unknown
+files, hash drift, warming, timeout, or refusal leave the structural manifest
+unchanged and auto-ignore nothing.
+
 ```text
 current:  1 true caller + 28 review candidates  -> 29 items to decide
 target:   1 resolved caller + structural audit  ->  1 authoritative decision
@@ -142,20 +157,28 @@ reduction is a benchmark target from one observed case, not a general forecast.
 A local copied-file probe separated process startup from formatting work:
 
 ```text
-npx --no-install process wall       0.81–0.91 s
-formatter-reported work             about 0.03 s
-already-resolved Node CLI wall      about 0.12 s
+npx resolver startup median         about 0.70 s
+direct CLI startup median           about 0.07 s
+one process, 9 files / 301.5 KiB    about 0.17 s
+one process, 115 files / 1.835 MiB  about 0.44 s
+loaded library, repeated 9 files    0.04–0.05 s
 SURGEON1 guarded apply              12.57 s
 SURGEON1 formatter startup          12.06 s
 ```
 
-The resolved Node path used a different cached package version, so it is
-evidence about startup cost, not a safe implementation. Do not hard-code an npm
-cache path. First instrument package resolution/process load, formatter-internal
-work, file count, and bytes on the frozen cohort. Then compare a repo-pinned
-binary with a persistent worker that loads the package once and accepts source
-strings. The package exposes a `format(string)` function, which makes that
-experiment possible without weakening the staged-write boundary.
+The repository does not pin this package. The machine's npm latest/cache was
+version 0.29.0, while `npx` resolved a global version 0.24.0 and one observed
+call contacted the registry. These paths are evidence about startup cost, not
+safe implementations. Do not hard-code a Homebrew or npm cache path.
+
+The 12.06-second interval is not formatter CPU, file count, bytes, or rewrites
+at this repository scale. First instrument invocation count, exact resolved
+command and version, process load, formatter-internal work, file count, bytes,
+and bounded output. The smallest safe experiment resolves one declared exact-
+version executable at workspace initialization, refuses absence or mismatch,
+and runs one process with all staged files. A persistent worker saves only about
+0.12 seconds beyond that measured entrance and is not justified until `npx`
+resolution is gone.
 
 These options compound without coupling:
 
@@ -190,16 +213,16 @@ A -- manifest 0.42 -- semantic S -- review D -- apply 12.57 ----- done
 saving = 28D - S
 
 pinned formatter only (projection)
-A -- manifest 0.42 -- review 29D -- apply about 0.63 ------------- done
-saving about 11.94 s
+A -- manifest 0.42 -- review 29D -- apply about 0.68 ------------- done
+saving about 11.89 s
 
 compound (projection)
-A -- manifest 0.42 -- semantic S -- review D -- apply about 0.63  done
-saving about 11.94 s + 28D - S
+A -- manifest 0.42 -- semantic S -- review D -- apply about 0.68  done
+saving about 11.89 s + 28D - S
 ```
 
 The projected direct tool wall with a pinned formatter entrance is about
-1.05 s, versus the measured 12.99 s, or approximately 12.4 times faster. This
+1.10 s, versus the measured 12.99 s, or approximately 11.8 times faster. This
 is not a complete-turn forecast because `A`, `D`, and semantic-query latency on
 the frozen extraction cohort have not yet been measured.
 
