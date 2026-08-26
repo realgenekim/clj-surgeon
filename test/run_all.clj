@@ -14,6 +14,7 @@
    [clj-surgeon.edn-config-integration-test]
    [clj-surgeon.extract-header-test]
    [clj-surgeon.extract-test]
+   [clj-surgeon.extraction-manifest-test]
    [clj-surgeon.failure-report-test]
    [clj-surgeon.file-ops-test]
    [clj-surgeon.fix-declares-test]
@@ -49,6 +50,7 @@
                    'clj-surgeon.rename-test
                    'clj-surgeon.fix-declares-test
                    'clj-surgeon.extract-header-test
+                   'clj-surgeon.extraction-manifest-test
                    'clj-surgeon.extract-test
                    'clj-surgeon.failure-report-test
                    'clj-surgeon.file-ops-test
