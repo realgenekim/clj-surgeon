@@ -95,3 +95,71 @@ complete planning wall time, calls, source bytes, correctness, and authority.
 - A read manifest grants no write authority.
 - CLI and MCP share canonical evidence, not transport timing or presentation.
 - Shared runtime `:7888` is not changed during the experiment.
+
+## Independent Convergence and the Next Bottlenecks
+
+SURGEON1 independently implemented the first structural-manifest ratchet at
+commit `55f70ea`. Its live proof reduced planning to two calls: the manifest
+compiled in 421.61 ms, and the guarded apply completed in 12.57 s. Formatting
+startup consumed 12.06 s of that apply wall time. The shared runtime was not
+restarted.
+
+An isolated counterfactual compiler at commit `6800670` passed 614 tests and
+5,323 assertions, but duplicated the converged implementation. Reject it as
+production code. Retain these independent test-oracle findings:
+
+1. Refuse duplicate selected top-level owners. A plan that matches both does
+   not prove a unique extraction subject.
+2. Refuse selected dependency cycles. A topological filter must not silently
+   omit a selected cycle member.
+3. Report requested roots separately from reviewed moves and suggested closure.
+4. Report future-source and target parse hashes.
+5. Name proof gaps for semantic callers and unobserved target absence.
+
+The convergence exposes two independent performance options.
+
+### Candidate precision
+
+A generic moved owner produced 29 structural caller candidates for one true
+caller; a unique owner produced one candidate. The next precision seam is one
+batched semantic query for all reviewed moved Vars. Group only resolved
+references by exact enclosing owner and source anchor, then union exact
+quoted-Var evidence. Keep structural text candidates as discovery evidence,
+never selection authority. Treat zero callers as authoritative only when the
+result names provider and index coverage.
+
+```text
+current:  1 true caller + 28 review candidates  -> 29 items to decide
+target:   1 resolved caller + structural audit  ->  1 authoritative decision
+```
+
+Measure candidate precision, recall against the frozen cohort, complete task
+wall time, provider warmup, and fallback route turns. A 29-to-1 candidate
+reduction is a benchmark target from one observed case, not a general forecast.
+
+### Formatter startup
+
+A local copied-file probe separated process startup from formatting work:
+
+```text
+npx --no-install process wall       0.81–0.91 s
+formatter-reported work             about 0.03 s
+already-resolved Node CLI wall      about 0.12 s
+SURGEON1 guarded apply              12.57 s
+SURGEON1 formatter startup          12.06 s
+```
+
+The resolved Node path used a different cached package version, so it is
+evidence about startup cost, not a safe implementation. Do not hard-code an npm
+cache path. First instrument package resolution/process load, formatter-internal
+work, file count, and bytes on the frozen cohort. Then compare a repo-pinned
+binary with a persistent worker that loads the package once and accepts source
+strings. The package exposes a `format(string)` function, which makes that
+experiment possible without weakening the staged-write boundary.
+
+These options compound without coupling:
+
+```text
+one manifest  x  precise caller proof  x  warm formatter
+fewer turns      less review entropy      lower apply latency
+```
