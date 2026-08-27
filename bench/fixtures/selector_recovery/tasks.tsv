@@ -1,0 +1,3 @@
+task_id	file	requested_owner	expected_owner	semantic_goal
+paths-rank1	src/clj_surgeon/mcp_paths.clj	resolve-source-file	resolve-source-path	Retrieve the public function that resolves one requested source path against the workspace and returns its exact supported source file.
+contract-rank7	test/clj_surgeon/mcp_contract_test.clj	compiles-owner-relative-top-level-insertion	validates-top-level-insertion-without-repeating-owner-source	Retrieve the test that proves a top-level insertion can be validated relative to its named owner without repeating the complete owner source.
