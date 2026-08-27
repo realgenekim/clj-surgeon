@@ -238,6 +238,9 @@
 (defn nested [m & paths]
   (some #(get-in m %) paths))
 
+(defn json-bytes [value]
+  (count (.getBytes (json/generate-string value) StandardCharsets/UTF_8)))
+
 (defn median [values]
   (let [ordered (vec (sort values))
         n (count ordered)
@@ -254,7 +257,9 @@
    :correct :wall_ms :decision_ms :exit_code :input_tokens
    :cached_input_tokens :output_tokens :reasoning_output_tokens :shell_calls
    :mcp_calls :first_owner :second_owner :second_read_complete :plan_id_present
-   :prompt_bytes :prompt_sha256 :request_bytes :result_bytes])
+   :prompt_bytes :prompt_sha256 :request_bytes :result_bytes
+   :first_result_bytes :first_content_bytes :first_structured_bytes
+   :second_request_bytes :decision_boundary_bytes])
 
 (defn append-row! [row]
   (spit (str (fs/path result-root "runs.tsv"))
@@ -320,6 +325,13 @@
             (nested (first completed)
                     [:item :result :structured_content :plan_id]
                     [:item :result :structuredContent :plan_id])
+            first-result (get-in (first completed) [:item :result])
+            first-structured
+            (or (:structured_content first-result)
+                (:structuredContent first-result))
+            second-request (get-in (second started) [:item :arguments])
+            first-result-bytes (json-bytes first-result)
+            second-request-bytes (json-bytes second-request)
             second-complete
             (boolean
               (nested (second completed)
@@ -366,18 +378,14 @@
          :prompt_bytes (count (.getBytes prompt-body StandardCharsets/UTF_8))
          :prompt_sha256 (sha256-text prompt-body)
          :request_bytes
-         (reduce + 0
-                 (map #(count (.getBytes
-                                (json/generate-string
-                                  (get-in % [:item :arguments]))
-                                StandardCharsets/UTF_8))
-                      started))
+         (reduce + 0 (map #(json-bytes (get-in % [:item :arguments])) started))
          :result_bytes
-         (reduce + 0
-                 (map #(count (.getBytes
-                                (json/generate-string (get-in % [:item :result]))
-                                StandardCharsets/UTF_8))
-                      completed))}))))
+         (reduce + 0 (map #(json-bytes (get-in % [:item :result])) completed))
+         :first_result_bytes first-result-bytes
+         :first_content_bytes (json-bytes (:content first-result))
+         :first_structured_bytes (json-bytes first-structured)
+         :second_request_bytes second-request-bytes
+         :decision_boundary_bytes (+ first-result-bytes second-request-bytes)}))))
 
 (def learning-schedule
   [{:task-id "paths-rank1" :replicate 1 :cells [:A :B :D :C]}
@@ -405,7 +413,8 @@
    :median_decision_ms (median (map :decision_ms rows))
    :total_shell_calls (reduce + (map :shell_calls rows))
    :median_input_tokens (median (map :input_tokens rows))
-   :median_result_bytes (median (map :result_bytes rows))})
+   :median_result_bytes (median (map :result_bytes rows))
+   :median_decision_boundary_bytes (median (map :decision_boundary_bytes rows))})
 
 (defn summarize-task [task-rows]
   (let [cells (into {}
@@ -427,6 +436,7 @@
     {:cells cells
      :decision_ms_effects (effect :median_decision_ms)
      :wall_ms_effects (effect :median_wall_ms)
+     :decision_boundary_byte_effects (effect :median_decision_boundary_bytes)
      :shell_call_effects (effect :total_shell_calls)}))
 
 (defn summarize [rows]
