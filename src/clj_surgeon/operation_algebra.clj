@@ -39,6 +39,7 @@
                          :verifier-launch
                          :rollback}}})
 
+;; @spec OP-ALG-CATALOG-001, OP-ALG-COMPILE-001, OP-ALG-EFFECT-005
 (defn change-entry
   "Bind the pure change contract to its one injected compiler."
   [compiler]
@@ -50,6 +51,8 @@
           :error-type :invalid-operation-context}
          data))
 
+;; @spec OP-ALG-EFFECT-001, OP-ALG-EFFECT-002, OP-ALG-EFFECT-004,
+;; @spec OP-ALG-EFFECT-005
 (defn derive-capabilities
   "Derive effects from catalog, lifecycle, and a trusted adapter context.
    Request data is never accepted as context."
@@ -88,6 +91,7 @@
                        lifecycle-effects
                        profile-effects)})))
 
+;; @spec OP-ALG-EFFECT-001, OP-ALG-EFFECT-003
 (defn authorize-effects
   "Refuse before effects when a runtime action is absent from the computed set."
   [capabilities required-effects]
@@ -172,6 +176,7 @@
       (invalid-outcome violations)
       {:ok true :outcome outcome})))
 
+;; @spec OP-ALG-COMPILE-001, OP-ALG-PREVIEW-001, OP-ALG-OUTCOME-003
 (defn compile-change
   "Compile one change through its catalog compiler and return a
    transport-neutral outcome beside the unchanged compiled transaction."
