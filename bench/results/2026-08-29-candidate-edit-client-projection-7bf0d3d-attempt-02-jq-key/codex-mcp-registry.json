@@ -1,0 +1,257 @@
+{
+  "schema" : "clj-surgeon.codex-mcp-registry.v1",
+  "observation-source" : {
+    "kind" : "codex-app-server-json-rpc",
+    "method" : "mcpServerStatus/list",
+    "detail" : "toolsAndAuthOnly",
+    "response-path" : [ "result", "data" ],
+    "server-selector" : {
+      "field" : "name",
+      "value" : "clj-surgeon"
+    }
+  },
+  "server" : "clj-surgeon",
+  "attempts" : 1,
+  "process" : {
+    "alive" : false,
+    "exit-code" : 0
+  },
+  "tool-projection" : [ {
+    "name" : "edit_clojure",
+    "description" : "Commit one atomic Clojure edit transaction with no preflight read when the decision is complete. edits are exact literal replacements guarded by the exact old subtree: use file with within {form}, {namespace:true} for the file's unique ns form, or {namespace:name} for an explicitly named ns. Use explicit files with within {root:true} for one grouped Clojure/EDN edit. matches defaults to one and is enforced in every file. Optional programs are independent computed relations: file, an expression ending in transform, and expect {matches, max_changed_characters}. delete_owners groups exact named top-level forms by file and removes them without source bodies. Start a program with (form 'owner) for one owner or [] for the whole file. All edits, programs, and deletions compile against the same original snapshot; none observes another's output. Any stale count, overlap, budget, comment-bearing computed selection, parse, or write failure refuses or rolls back the whole batch. Exact spelling and comments belong in edits; computed values belong in programs. Success returns terminal read-back and undo evidence.",
+    "input-schema" : {
+      "type" : "object",
+      "properties" : {
+        "workspace_root" : {
+          "type" : "string",
+          "minLength" : 1,
+          "description" : "Optional canonical absolute workspace root. Omit to use the server default. Preserve the returned workspace_root in follow-up calls."
+        },
+        "edits" : {
+          "type" : "array",
+          "minItems" : 1,
+          "description" : "Exact literal replacements compiled into the same atomic transaction. Use one file with a named Clojure owner, or explicit files with root scope for a grouped Clojure/EDN edit.",
+          "items" : {
+            "type" : "object",
+            "additionalProperties" : false,
+            "properties" : {
+              "file" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "One project-relative .clj, .cljs, .cljc, or root-scoped .edn path."
+              },
+              "files" : {
+                "type" : "array",
+                "minItems" : 1,
+                "uniqueItems" : true,
+                "items" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "description" : "Explicit project-relative paths for one grouped root-scoped edit. Every file must match independently."
+              },
+              "within" : {
+                "type" : "object",
+                "additionalProperties" : false,
+                "description" : "Optional exact Clojure owner. Omit only when source can prove one injective owner; EDN requires root scope.",
+                "properties" : {
+                  "form" : {
+                    "type" : "string",
+                    "minLength" : 1,
+                    "description" : "One exact named top-level form."
+                  },
+                  "namespace" : {
+                    "oneOf" : [ {
+                      "type" : "string",
+                      "minLength" : 1
+                    }, {
+                      "type" : "boolean",
+                      "enum" : [ true ]
+                    } ],
+                    "description" : "An exact namespace name, or true to resolve the file's unique ns form."
+                  },
+                  "root" : {
+                    "type" : "boolean",
+                    "enum" : [ true ],
+                    "description" : "Search the complete concrete syntax tree while preserving all bytes outside exact replacements."
+                  }
+                },
+                "oneOf" : [ {
+                  "required" : [ "form" ]
+                }, {
+                  "required" : [ "namespace" ]
+                }, {
+                  "required" : [ "root" ]
+                } ]
+              },
+              "from" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "The exact old Clojure subtree. Its count must equal matches, which defaults to one."
+              },
+              "to" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "The replacement Clojure subtree."
+              },
+              "matches" : {
+                "type" : "integer",
+                "minimum" : 1
+              }
+            },
+            "required" : [ "from", "to" ],
+            "oneOf" : [ {
+              "required" : [ "file" ],
+              "not" : {
+                "required" : [ "files" ]
+              }
+            }, {
+              "required" : [ "files" ],
+              "not" : {
+                "required" : [ "file" ]
+              }
+            } ]
+          }
+        },
+        "delete_owners" : {
+          "type" : "array",
+          "minItems" : 1,
+          "maxItems" : 32,
+          "description" : "Grouped exact named top-level owners to delete in the same frozen transaction.",
+          "items" : {
+            "type" : "object",
+            "additionalProperties" : false,
+            "properties" : {
+              "file" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "One project-relative .clj, .cljs, or .cljc source path."
+              },
+              "forms" : {
+                "type" : "array",
+                "minItems" : 1,
+                "maxItems" : 128,
+                "items" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "description" : "Exact unique named top-level owners in this file."
+              }
+            },
+            "required" : [ "file", "forms" ]
+          }
+        },
+        "programs" : {
+          "type" : "array",
+          "minItems" : 1,
+          "maxItems" : 16,
+          "description" : "Optional independent computed relations compiled against the same original snapshot as edits.",
+          "items" : {
+            "type" : "object",
+            "additionalProperties" : false,
+            "properties" : {
+              "file" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "One project-relative .clj, .cljs, or .cljc source path."
+              },
+              "expression" : {
+                "type" : "string",
+                "minLength" : 1,
+                "description" : "A structural path ending in (transform pure-function)."
+              },
+              "expect" : {
+                "type" : "object",
+                "additionalProperties" : false,
+                "properties" : {
+                  "matches" : {
+                    "type" : "integer",
+                    "minimum" : 1,
+                    "maximum" : 128
+                  },
+                  "max_changed_characters" : {
+                    "type" : "integer",
+                    "minimum" : 1,
+                    "maximum" : 262144
+                  }
+                },
+                "required" : [ "matches", "max_changed_characters" ]
+              }
+            },
+            "required" : [ "file", "expression", "expect" ]
+          }
+        }
+      },
+      "additionalProperties" : false
+    },
+    "output-schema" : {
+      "type" : "object",
+      "properties" : {
+        "ok" : {
+          "type" : "boolean"
+        },
+        "elapsed_ms" : {
+          "type" : "number",
+          "minimum" : 0
+        },
+        "terminal_response" : {
+          "type" : "string"
+        }
+      },
+      "required" : [ "ok", "elapsed_ms" ]
+    },
+    "annotations" : { }
+  } ],
+  "codex-executable" : "/opt/homebrew/lib/node_modules/@openai/codex/bin/codex.js",
+  "initialize" : {
+    "id" : 1,
+    "result" : {
+      "userAgent" : "clj-surgeon-benchmark/0.149.1 (Mac OS 26.5.2; arm64) supacode/0.10.8 (clj-surgeon-benchmark; 1)",
+      "codexHome" : "/Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home",
+      "platformFamily" : "unix",
+      "platformOs" : "macos"
+    }
+  },
+  "actual-codex-home" : "/Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home",
+  "ok" : true,
+  "selected-server-metadata" : {
+    "name" : "clj-surgeon",
+    "pluginId" : null,
+    "serverInfo" : {
+      "name" : "clj-surgeon",
+      "title" : null,
+      "version" : "experimental",
+      "description" : null,
+      "icons" : null,
+      "websiteUrl" : null
+    },
+    "resources" : [ ],
+    "resourceTemplates" : [ ],
+    "authStatus" : "unsupported"
+  },
+  "expected-codex-home" : "/Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home",
+  "transcript" : [ {
+    "direction" : "to-app-server",
+    "raw" : "{\"id\":1,\"method\":\"initialize\",\"params\":{\"clientInfo\":{\"name\":\"clj-surgeon-benchmark\",\"title\":\"clj-surgeon benchmark\",\"version\":\"1\"},\"capabilities\":{\"experimentalApi\":true,\"requestAttestation\":false}}}"
+  }, {
+    "direction" : "from-app-server",
+    "raw" : "{\"id\":1,\"result\":{\"userAgent\":\"clj-surgeon-benchmark/0.149.1 (Mac OS 26.5.2; arm64) supacode/0.10.8 (clj-surgeon-benchmark; 1)\",\"codexHome\":\"/Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home\",\"platformFamily\":\"unix\",\"platformOs\":\"macos\"}}"
+  }, {
+    "direction" : "to-app-server",
+    "raw" : "{\"method\":\"initialized\"}"
+  }, {
+    "direction" : "to-app-server",
+    "raw" : "{\"id\":2,\"method\":\"mcpServerStatus/list\",\"params\":{\"detail\":\"toolsAndAuthOnly\"}}"
+  }, {
+    "direction" : "from-app-server",
+    "raw" : "{\"method\":\"configWarning\",\"params\":{\"summary\":\"Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.\\n    1. /Users/genekim/src.local/clj-surgeon-client-projection-7bf0d3d/.codex\\n       To load project-local config, hooks, and exec policies, add /Users/genekim/src.local/clj-surgeon as a trusted project in /Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home/config.toml.\\n\",\"details\":null},\"emittedAtMs\":1787978826509}"
+  }, {
+    "direction" : "from-app-server",
+    "raw" : "{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"MacBook-Air-67.local\",\"installationId\":\"696237a3-833a-4a9f-bba6-c8e2a2a10ba1\",\"environmentId\":null},\"emittedAtMs\":1787978826511}"
+  }, {
+    "direction" : "from-app-server",
+    "raw" : "{\"id\":2,\"result\":{\"data\":[{\"name\":\"clj-surgeon\",\"pluginId\":null,\"serverInfo\":{\"name\":\"clj-surgeon\",\"title\":null,\"version\":\"experimental\",\"description\":null,\"icons\":null,\"websiteUrl\":null},\"tools\":{\"edit_clojure\":{\"name\":\"edit_clojure\",\"description\":\"Commit one atomic Clojure edit transaction with no preflight read when the decision is complete. edits are exact literal replacements guarded by the exact old subtree: use file with within {form}, {namespace:true} for the file's unique ns form, or {namespace:name} for an explicitly named ns. Use explicit files with within {root:true} for one grouped Clojure/EDN edit. matches defaults to one and is enforced in every file. Optional programs are independent computed relations: file, an expression ending in transform, and expect {matches, max_changed_characters}. delete_owners groups exact named top-level forms by file and removes them without source bodies. Start a program with (form 'owner) for one owner or [] for the whole file. All edits, programs, and deletions compile against the same original snapshot; none observes another's output. Any stale count, overlap, budget, comment-bearing computed selection, parse, or write failure refuses or rolls back the whole batch. Exact spelling and comments belong in edits; computed values belong in programs. Success returns terminal read-back and undo evidence.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"workspace_root\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Optional canonical absolute workspace root. Omit to use the server default. Preserve the returned workspace_root in follow-up calls.\"},\"edits\":{\"type\":\"array\",\"minItems\":1,\"description\":\"Exact literal replacements compiled into the same atomic transaction. Use one file with a named Clojure owner, or explicit files with root scope for a grouped Clojure/EDN edit.\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"file\":{\"type\":\"string\",\"minLength\":1,\"description\":\"One project-relative .clj, .cljs, .cljc, or root-scoped .edn path.\"},\"files\":{\"type\":\"array\",\"minItems\":1,\"uniqueItems\":true,\"items\":{\"type\":\"string\",\"minLength\":1},\"description\":\"Explicit project-relative paths for one grouped root-scoped edit. Every file must match independently.\"},\"within\":{\"type\":\"object\",\"additionalProperties\":false,\"description\":\"Optional exact Clojure owner. Omit only when source can prove one injective owner; EDN requires root scope.\",\"properties\":{\"form\":{\"type\":\"string\",\"minLength\":1,\"description\":\"One exact named top-level form.\"},\"namespace\":{\"oneOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"boolean\",\"enum\":[true]}],\"description\":\"An exact namespace name, or true to resolve the file's unique ns form.\"},\"root\":{\"type\":\"boolean\",\"enum\":[true],\"description\":\"Search the complete concrete syntax tree while preserving all bytes outside exact replacements.\"}},\"oneOf\":[{\"required\":[\"form\"]},{\"required\":[\"namespace\"]},{\"required\":[\"root\"]}]},\"from\":{\"type\":\"string\",\"minLength\":1,\"description\":\"The exact old Clojure subtree. Its count must equal matches, which defaults to one.\"},\"to\":{\"type\":\"string\",\"minLength\":1,\"description\":\"The replacement Clojure subtree.\"},\"matches\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"from\",\"to\"],\"oneOf\":[{\"required\":[\"file\"],\"not\":{\"required\":[\"files\"]}},{\"required\":[\"files\"],\"not\":{\"required\":[\"file\"]}}]}},\"delete_owners\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":32,\"description\":\"Grouped exact named top-level owners to delete in the same frozen transaction.\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"file\":{\"type\":\"string\",\"minLength\":1,\"description\":\"One project-relative .clj, .cljs, or .cljc source path.\"},\"forms\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":128,\"items\":{\"type\":\"string\",\"minLength\":1},\"description\":\"Exact unique named top-level owners in this file.\"}},\"required\":[\"file\",\"forms\"]}},\"programs\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":16,\"description\":\"Optional independent computed relations compiled against the same original snapshot as edits.\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"file\":{\"type\":\"string\",\"minLength\":1,\"description\":\"One project-relative .clj, .cljs, or .cljc source path.\"},\"expression\":{\"type\":\"string\",\"minLength\":1,\"description\":\"A structural path ending in (transform pure-function).\"},\"expect\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"matches\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":128},\"max_changed_characters\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":262144}},\"required\":[\"matches\",\"max_changed_characters\"]}},\"required\":[\"file\",\"expression\",\"expect\"]}}},\"additionalProperties\":false},\"outputSchema\":{\"type\":\"object\",\"properties\":{\"ok\":{\"type\":\"boolean\"},\"elapsed_ms\":{\"type\":\"number\",\"minimum\":0},\"terminal_response\":{\"type\":\"string\"}},\"required\":[\"ok\",\"elapsed_ms\"]},\"annotations\":{}}},\"resources\":[],\"resourceTemplates\":[],\"authStatus\":\"unsupported\"}],\"nextCursor\":null}}"
+  } ],
+  "stderr" : "2026-08-29T04:47:06.472582Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.\n    1. /Users/genekim/src.local/clj-surgeon-client-projection-7bf0d3d/.codex\n       To load project-local config, hooks, and exec policies, add /Users/genekim/src.local/clj-surgeon as a trusted project in /Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d/codex-home/config.toml.\n\n",
+  "tool-names" : [ "edit_clojure" ]
+}

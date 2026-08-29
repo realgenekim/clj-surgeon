@@ -1,0 +1,15 @@
+ce23d63e775c31e517aff2c9f6c6731653e95d5997302f4811d7a868652cfeec  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/advertised-tools-list.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/advertised.stderr
+c84603b8479aacaacbf8fd3f75b6ce97cd2d88ac72f701c973727c1cf6cbcc47  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/advertised.stdout
+636446df9d6208622a77ad77180d606f985b4554ddc2b1944d7a291767bf4078  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/client-config.toml
+a5fc3509edc74f1cd36f1890b7e735eedb926dbfa4f0f73c7aba2211a0e0eff7  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/codex-mcp-registry.json
+aa51c42938652554a3b3b5381fadd94825811aa27963acb8d422d7bee59a80ac  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/codex-mcp-registry.json.app-server.stderr
+bb25da374f6d6d5da3ea821e8cd350285a203e101430420cd4299b3232031f2e  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/config.stdout
+5cf5e17299f45eca5a46a4f874a2cbd5e9fc9396a42dcf9ed260449677c910a5  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/mcp-ready.edn
+c394130cf14525d451227e65c878e8d0ba33c71100064f488d53e4618ffaa614  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/mcp-server.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/mcp-server.stdout
+c51ca6227fbdc1084f3bb03f6f45e668106071090f5988256debf0e8f2cf6b9f  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/provenance.tsv
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/registry.stderr
+a7c7e72f5b054264aa5bd98e06521c7d638ee510cdce4ffb9fdb7b321f4e6c4e  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/registry.stdout
+989bf051d47c3efe95b9ac31644a3c19c3e4909fc871dcfb63f12adce01a03bc  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/telemetry/cbcde657-f783-47b9-a238-38e4c7c688f4.jsonl
+5a4501f7adb0fc39bdba42f92d5d90e2a03185625cc4d7fa003b9d0ef6bef5a5  bench/results/2026-08-29-candidate-edit-client-projection-7bf0d3d-attempt-03-green-uncommitted-harness/verification.json

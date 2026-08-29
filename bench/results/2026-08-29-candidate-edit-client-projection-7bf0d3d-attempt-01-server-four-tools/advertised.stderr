@@ -1,0 +1,6 @@
+WARNING: Use of :paths external to the project has been deprecated, please remove: /Users/genekim/src.local/clj-surgeon-anvil-location-cohort/dev/experiments
+Execution error (ExceptionInfo) at capture-advertised-edit-surface/capture! (capture_advertised_edit_surface.clj:35).
+Actual MCP advertisement is not the one-tool edit profile
+
+Full report at:
+/var/folders/wc/ltz22xt962q_f899cgl31drm0000gn/T/clojure-9666155414761397146.edn
