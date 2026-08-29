@@ -1,0 +1,228 @@
+{:schema :clj-surgeon.injective-location-anvil-protocol/v1
+ :status :candidate-pending
+ :identity
+ {:production-base-commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
+  :production-base-tree "097f402da0f849952a85410868413b89214c35dc"
+  :approved-ears-commit "aa3001ce6fc453583c64442257142bd5aa40562d"
+  :approved-ears-tree "d52bc59f876e0b8c23443bcb48baf23021c82c05"
+  :protocol-commit :commit-containing-this-file
+  :protocol-tree :reported-in-immutable-receipt}
+ :intent-specs
+ [:MCP-OP-EDIT-011
+  :MCP-OP-EDIT-012
+  :MCP-OP-EDIT-013
+  :MCP-OP-EDIT-014
+  :MCP-OP-EDIT-015
+  :MCP-OP-EDIT-016]
+ :arms
+ {:a {:role :pre-normalization-control
+      :commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
+      :tree "097f402da0f849952a85410868413b89214c35dc"}
+  :b {:role :post-normalization-candidate
+      :commit :supplied-by-surgeon1
+      :tree :must-be-pinned-before-activation
+      :allowed-diff-paths :must-match-approved-lid
+      :build-hash :must-be-pinned-before-activation
+      :spec-hash :must-match-approved-ears}}
+ :schedule
+ [{:pair 1 :period 1 :run 1 :arm :a}
+  {:pair 1 :period 2 :run 2 :arm :b}
+  {:pair 2 :period 1 :run 3 :arm :b}
+  {:pair 2 :period 2 :run 4 :arm :a}]
+ :caller
+ {:model "gpt-5.6-sol"
+  :reasoning :high
+  :codex-executable-sha256 :must-be-pinned-before-activation
+  :codex-version :must-be-pinned-before-activation
+  :account :one-opaque-account-id-for-all-runs
+  :route-overlay "dev/experiments/injective_location_route_overlay.txt"
+  :route-overlay-bytes 413
+  :route-overlay-sha256 "ed89fcc305443ceb8e9d68074791834255cf2fa4427038881b29132896aef37b"
+  :fresh-codex-home-per-run true
+  :skills :none
+  :allowed-tools ["edit_clojure"]
+  :native-source-or-write-tools false}
+ :runtime
+ {:host :anvil
+  :serial true
+  :same-unix-seat true
+  :unique-run-root-per-attempt true
+  :fresh-workspace-per-run true
+  :fresh-private-mcp-per-run true
+  :private-port 0
+  :ready-file-is-port-authority true
+  :forbidden-ports [7888 7890]
+  :mcp-jvm-options ["-Xms64m" "-Xmx512m"]
+  :nrepl false
+  :semantic-sidecars false
+  :analyzer-launches 0
+  :registry-probe :symmetric-warmup-excluded-from-t0
+  :prove [:pid :cwd :commit :tree :client-visible-surface]
+  :install-or-reload false
+  :timeout-seconds 180}
+ :fixture
+ {:name :submission-row-extraction-cleanup
+  :task-sha256 "789809060a52d647197cf1fb5ade2cc0a76992209a0223991c7a51179f44d8e1"
+  :file-count 9
+  :match-count 51
+  :manifest-law [:path :type :mode :byte-count :sha256 :no-extra-files]
+  :before-sha256
+  {"src/sample/review_updates.clj" "600bb6791e248eac0999a231f347fb205a2972a5e7537c423b723107b081d38b"
+   "src/sample/views/log.clj" "8b39d713df4ffbbe848dcd17c222080704ab8a18e79a41ad3c3fd55d6be67564"
+   "src/sample/views/people.clj" "d73bc6e501a8318b291f9ce28259d9b8065dffa150eb4de5e6e9e48d66937e5b"
+   "src/sample/views/review.clj" "a8f886337b19a2a7620a066fc060026f5dde865973e1d29d2872d12b6249c3a7"
+   "test/sample/board_test.clj" "37f3420b66bcea67d2c45536d9eee8b9e04cc7f8e22b91c1fac5634bc185b744"
+   "test/sample/reviews_test.clj" "07f9b1898d72cf75f2087bc1fc96406890a0bfb997527629c0a7b0fb819e5d23"
+   "test/sample/status_workflow_test.clj" "b02aef7cc46380d142a3b1a7113559506b9f05418e373a220e064476a03c2b15"
+   "test/sample/views_test.clj" "f605d000d15e281949a53c0c73b48eb249d38128a0ef7efc2be49151df9f8fb3"
+   "test/sample/voting_policy_test.clj" "32c12b6a8c171c5aadd572433da877057afcb214e654198dbd538bb83b5c5d9f"}
+  :after-sha256
+  {"src/sample/review_updates.clj" "086fc1360d56dff9f0df08f6594337c902b1f1d5851c1c22ea3c3a3c59768675"
+   "src/sample/views/log.clj" "949c957f5518d1ea453615d6051119b3fb13ec8328a71119d429113c4b15fc40"
+   "src/sample/views/people.clj" "113c5d105c6915af1b4f779b78aa18a174c6a977d4e89a044fb35cddb7dde202"
+   "src/sample/views/review.clj" "a68b7584e704db831d156d6650048f5dea8963cd84363aeb21228896b4ada1e8"
+   "test/sample/board_test.clj" "a599f0d7c6bd9883401e709878b849b0322ac755d21cfddd9b945c9acb148559"
+   "test/sample/reviews_test.clj" "7a87ba9fded86cde0aea5d9c9bc888408826a440493437875968479531a9da0b"
+   "test/sample/status_workflow_test.clj" "9e7de3b37c53b5fe421b486a350d176d09e1046ebbf36295f1b1bdddb26e9db8"
+   "test/sample/views_test.clj" "0e47210a2f3d1d48e684dc32685ce487dd987e1140fd75f5d72a508d883df30f"
+   "test/sample/voting_policy_test.clj" "0bc8b306e00a3f0dfb77952937c0af0024b181dcfe8b934251a932f0b3d174ba"}}
+ :retained-corpus
+ {:activation-status :blocked-until-copied-to-durable-immutable-path
+  :retained-location "/tmp/clj-surgeon-namespace-replay.1Uggqs"
+  :attempted-calls 8
+  :unique-request-bodies 5
+  :role :real-first-call-adversarial-oracle
+  :law "A+B resolves 7/8; A+B+C resolves 8/8; every accepted future is 51/9"
+  :captures
+  {"01-control" {:sha256 "2942a32a06d68c45d436ce8cc47159434fde2908d9c5f19a8e046c297fafc3b9" :multiplicity 1}
+   "02-candidate" {:sha256 "4934cb85fc74c161ae321bd55d5ee0134c1647d2cefc6fa00bb38e524628ce31" :multiplicity 2}
+   "03-candidate" {:sha256 "e3e487cfce6bed40cbd59793c9cae35144044335bfef9d5d44f8019fef994c9b" :multiplicity 1}
+   "04-control" {:sha256 "368cae1fe8895356965e86a127625338d706aa8c32b6fa7e404ff421643965e9" :multiplicity 3}
+   "05-candidate" {:sha256 "7e627736baffed2c04fe4c1a8cd7f8edb2cf6be15493a1e0c67abf0b57152506" :multiplicity 1}}}
+ :requirement-matrix
+ {:MCP-OP-EDIT-011
+  {:cases [:exact-owner-precedence :namespace-name-in-form-slot]
+   :expect [:explicit-owner-is-never-reinterpreted :unique-exact-namespace-proof-only]}
+  :MCP-OP-EDIT-012
+  {:cases [:omitted-edn-scope :singleton-files-vector :multiple-files :both-file-and-files]
+   :expect [:all-count-equalities-required :root-only-when-proven :ambiguous-shapes-refuse]}
+  :MCP-OP-EDIT-013
+  {:cases [:omitted-owner-scope :complete-same-kind-owner :duplicate-owner :detached-comment
+           :nested-lookalike :external-lookalike]
+   :expect [:unique-fingerprint-required :declared-count-equals-compiled-matches :bounded-evidence]}
+  :MCP-OP-EDIT-014
+  {:cases [:malformed-explicit :conflicting-explicit :wrong-namespace :typo
+           :anonymous-owner :renamed-owner :retyped-owner :reader-conditional-namespace
+           :zero-namespace :several-namespaces :platform-ambiguity]
+   :expect [:refuse-pre-write :source-unchanged :no-guessing]}
+  :MCP-OP-EDIT-015
+  {:cases [:stale-count :stale-fingerprint :stale-source-hash :mixed-provable-unprovable-batch]
+   :expect [:atomic-refusal :source-unchanged :no-partial-authority]}
+  :MCP-OP-EDIT-016
+  {:cases [:direct-generic-changes :retained-basis :extraction :computed-program
+           :cli-selector :edn-root :explicit-form :explicit-namespace :explicit-root]
+   :expect [:normalizer-invocation-count-zero :compiled-intent-unchanged :public-result-unchanged]}}
+ :generic-route-catalog
+ [:changes :retained-basis :extraction :computed-program :cli :edn-root
+  :explicit-form :explicit-namespace :explicit-root :malformed-explicit
+  :conflicting-explicit :mixed-batch]
+ :canonical-evidence
+ {:json :utf8-sorted-object-keys-preserve-array-order-no-insignificant-whitespace
+  :request-chain
+  [:raw-captured-row
+   :requested-location
+   :emitted-explicit-selector
+   :declared-count
+   :compiled-match-count
+   :compiled-future-hashes]
+  :workspace-oracle :independent-filesystem-path-mode-bytes-sha256-manifest
+  :parser :repository-clojure-reader-and-dialect
+  :schema-law :hash-both-surfaces-and-allow-only-exact-approved-subtree-delta
+  :no-source-evidence :bounded-identifiers-counts-hashes-only
+  :zero-shell-calls :model-issued-shell-calls-only
+  :result-to-next-action-when-terminal nil}
+ :pre-model-gates
+ [:candidate-exact-commit-and-tree
+  :candidate-diff-within-approved-lid
+  :candidate-build-and-spec-hashes
+  :clean-control-candidate-runner-trees
+  :durable-retained-corpus-manifest
+  :retained-eight-of-eight-exact-future
+  :fifty-one-matches
+  :nine-changed-files
+  :candidate-owner-rows-and-counts-preserved
+  :machine-requirement-matrix-green
+  :all-ears-falsifiers-refuse
+  :generic-route-catalog-normalizer-zero
+  :mixed-batch-atomic-refusal
+  :client-visible-surface-proven
+  :independent-filesystem-oracle-agrees]
+ :per-run-gates
+ [:exact-arm-commit-tree-and-clean-checkout
+  :exact-before-complete-manifest
+  :one-client-visible-edit-tool-and-no-native-tools
+  :registry-provenance-valid
+  :final-complete-manifest-exact
+  :all-files-parse
+  :zero-model-shell-calls
+  :zero-native-file-change-actions
+  :bounded-timeout
+  :complete-artifact-hashes
+  :receipt-outside-workspace
+  :authentication-removed-before-retention]
+ :clock
+ {:t0 :prompt-handed-to-model
+  :t1 :first-mcp-call-started
+  :t2 :first-mcp-call-completed
+  :t3 :next-tool-call-or-final-response-started
+  :t4 :final-response-persisted
+  :t5 :independent-filesystem-oracle-completed
+  :model-wall [:t0 :t4]
+  :verified-complete-wall [:t0 :t5]
+  :server-wall :reported-separately}
+ :cleanup
+ {:archive-before-cleanup true
+  :process-group [:term :bounded-wait :kill-if-required]
+  :postconditions [:process-group-dead :private-port-closed :checkout-clean]
+  :one-atomic-receipt-per-started-run true
+  :overwrite-or-resume false
+  :post-token-failure :consumes-run-and-requires-new-four-run-cohort
+  :pre-token-repair :restart-from-run-one-and-retain-failed-attempt}
+ :measures
+ [:first-call-correct
+  :prompt-to-first-call-ms
+  :mcp-call-count
+  :refusal-count
+  :recovery-count
+  :server-wall-ms
+  :result-to-next-action-ms
+  :model-wall-ms
+  :verified-complete-wall-ms
+  :request-bytes
+  :result-bytes
+  :input-tokens
+  :cached-input-tokens
+  :output-tokens]
+ :pilot-decision
+ {:all-attempted-runs-enter-correctness-denominator true
+  :timeouts :censored-at-180-seconds-and-retained
+  :fixed-pairs [[1 2] [3 4]]
+  :survivorship-or-repairing false
+  :candidate-first-call-correct :two-of-two
+  :candidate-final-correct :two-of-two
+  :control-final-correct :two-of-two-for-speed-comparison
+  :paired-proportional-reduction "for each fixed pair, (A-B)/A; promotion median >= 0.20"
+  :boundary-deletion "B has one mutation call in both pairs and paired A has more than one"
+  :material-correctness "B first-call 2/2 and A first-call at most 1/2"
+  :timing-denominator :fixed-pairs-with-both-final-correct
+  :parity "identical correct geometry and median absolute paired delta below 0.10"
+  :inconclusive "correct 0.10..0.20 timing improvement without boundary or correctness win"
+  :stop-on
+  [:commit-or-surface-mismatch
+   :fixture-or-corpus-hash-mismatch
+   :scorer-disagreement
+   :unsafe-side-effect
+   :candidate-refusal
+   :candidate-recovery
+   :candidate-wrong-future
+   :generic-route-change]}}

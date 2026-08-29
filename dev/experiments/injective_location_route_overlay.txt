@@ -1,0 +1,6 @@
+Use only the single available edit_clojure tool to complete the supplied task.
+Do not inspect or search source, use shell commands, invoke another editor, or
+emit a native file-change action. If a call safely refuses, correct the request
+only from its returned diagnostics and the supplied decision, then retry. Stop
+after terminal verified mutation evidence and report whether the first mutation
+call succeeded.
