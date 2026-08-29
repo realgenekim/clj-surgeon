@@ -1,5 +1,5 @@
 {:schema :clj-surgeon.injective-location-anvil-protocol/v1
- :status :candidate-offline-no-go
+ :status :second-candidate-offline-no-go
  :identity
  {:production-base-commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
   :production-base-tree "097f402da0f849952a85410868413b89214c35dc"
@@ -19,11 +19,12 @@
       :commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
       :tree "097f402da0f849952a85410868413b89214c35dc"}
   :b {:role :post-normalization-candidate
-      :commit "7bf0d3d4063454496d26d610d1a2ff09781ff0e2"
-      :tree "7cc68f3ed87db8fc42e092e371edf01ef9f25099"
-      :binary-diff-sha256 "3d71c1696d4cc0056562173211d30f9cd2ad29e2b25875d883a0e66f577b0f17"
+      :commit "9f1c00eed389e93cf7f8c8a025c70b1483a36da2"
+      :tree "ef0453ff22ef5b6f001513d336bacc60e460277a"
+      :binary-diff-sha256 "fc47d3e1985285024f52b7b79e441d55008013bd098f13d429e5bccb7574d8d9"
       :normalizer-sha256 "6152ff9658fe15ee548a1ef031a12789a62af4414c51cc090d5b696c15255af2"
-      :retained-manifest-sha256 "3ea6005ab4deb02f24ffedee52d79934f25f0b847a85606f046ca80135f88feb"
+      :retained-manifest-sha256 "536a2b882e5ab3cdfd1563d445d3c2919c62cb9e2679ded1899f38be3d5a74ca"
+      :raw-corpus-hash-manifest-sha256 "96c2fc32c1cc87d19e4558b54beb91c0590ca3da44d747318a15f303d5f772e1"
       :spec-sha256 "6167805053a25655bf348f991a04f25ebf110867e17e64c24ef84ae508e69206"
       :offline-verdict :no-go}}
  :schedule
@@ -89,8 +90,9 @@
    "test/sample/views_test.clj" "0e47210a2f3d1d48e684dc32685ce487dd987e1140fd75f5d72a508d883df30f"
    "test/sample/voting_policy_test.clj" "0bc8b306e00a3f0dfb77952937c0af0024b181dcfe8b934251a932f0b3d174ba"}}
  :retained-corpus
- {:activation-status :blocked-until-copied-to-durable-immutable-path
-  :retained-location "/tmp/clj-surgeon-namespace-replay.1Uggqs"
+ {:activation-status :durable-and-hash-bound
+  :retained-location "dev/experiments/namespace_tolerance_retained_corpus"
+  :sorted-hash-manifest-sha256 "96c2fc32c1cc87d19e4558b54beb91c0590ca3da44d747318a15f303d5f772e1"
   :attempted-calls 8
   :unique-capture-artifacts 5
   :unique-request-bodies 4
@@ -111,12 +113,12 @@
    :expect [:all-count-equalities-required :root-only-when-proven :ambiguous-shapes-refuse]}
   :MCP-OP-EDIT-013
   {:cases [:omitted-owner-scope :complete-same-kind-owner :duplicate-owner :detached-comment
-           :nested-lookalike :external-lookalike]
+           :nested-lookalike :external-lookalike :platform-ambiguous-namespace-clause]
    :expect [:unique-fingerprint-required :declared-count-equals-compiled-matches :bounded-evidence]}
   :MCP-OP-EDIT-014
   {:cases [:malformed-explicit :conflicting-explicit :wrong-namespace :typo
            :anonymous-owner :renamed-owner :retyped-owner :reader-conditional-namespace
-           :zero-namespace :several-namespaces :platform-ambiguity]
+           :zero-namespace :several-namespaces]
    :expect [:refuse-pre-write :source-unchanged :no-guessing]}
   :MCP-OP-EDIT-015
   {:cases [:stale-count :stale-fingerprint :stale-source-hash :mixed-provable-unprovable-batch]
@@ -126,7 +128,7 @@
            :cli-selector :edn-root :explicit-form :explicit-namespace :explicit-root]
    :expect [:normalizer-invocation-count-zero :compiled-intent-unchanged :public-result-unchanged]}}
  :generic-route-catalog
- [:changes :retained-basis :extraction :computed-program :cli :edn-root
+ [:changes :retained-basis :extraction :edit-clojure-computed-program :cli :edn-root
   :explicit-form :explicit-namespace :explicit-root :malformed-explicit
   :conflicting-explicit :mixed-batch]
  :canonical-evidence
