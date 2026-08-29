@@ -1,0 +1,54 @@
+{
+  "client-input-sha256" : "61700a7457da5e84eef49843b3b868f6ab52aba759af7c7c183b1657665664cb",
+  "server-advertised-tool-names" : [ "inspect_clojure", "apply_clojure_changes", "edit_clojure", "transform_clojure" ],
+  "schema" : "clj-surgeon.candidate-edit-client-projection.v1",
+  "registry-observation-source" : {
+    "kind" : "codex-app-server-json-rpc",
+    "method" : "mcpServerStatus/list",
+    "detail" : "toolsAndAuthOnly",
+    "response-path" : [ "result", "data" ],
+    "server-selector" : {
+      "field" : "name",
+      "value" : "clj-surgeon"
+    }
+  },
+  "client-tool-names" : [ "edit_clojure" ],
+  "candidate" : {
+    "commit" : "4904d4ea52c1e1330bc9f8a04c8a5e393af9a758",
+    "tree" : "c47f1cce0b28696acebd29d0e66973621ea79e6e"
+  },
+  "within-optional" : true,
+  "advertised-within-sha256" : "4882d36a0b06be1e96f7a3b75840d355b79ad2ad356a3378fca4a344f8c92348",
+  "client-enabled-tool-filter" : [ "edit_clojure" ],
+  "advertised-input-sha256" : "61700a7457da5e84eef49843b3b868f6ab52aba759af7c7c183b1657665664cb",
+  "projection-normalization" : "none",
+  "client-within-sha256" : "4882d36a0b06be1e96f7a3b75840d355b79ad2ad356a3378fca4a344f8c92348",
+  "ok" : true
+}
+{
+  "client-input-sha256" : "61700a7457da5e84eef49843b3b868f6ab52aba759af7c7c183b1657665664cb",
+  "server-advertised-tool-names" : [ "inspect_clojure", "apply_clojure_changes", "edit_clojure", "transform_clojure" ],
+  "schema" : "clj-surgeon.candidate-edit-client-projection.v1",
+  "registry-observation-source" : {
+    "kind" : "codex-app-server-json-rpc",
+    "method" : "mcpServerStatus/list",
+    "detail" : "toolsAndAuthOnly",
+    "response-path" : [ "result", "data" ],
+    "server-selector" : {
+      "field" : "name",
+      "value" : "clj-surgeon"
+    }
+  },
+  "client-tool-names" : [ "edit_clojure" ],
+  "candidate" : {
+    "commit" : "4904d4ea52c1e1330bc9f8a04c8a5e393af9a758",
+    "tree" : "c47f1cce0b28696acebd29d0e66973621ea79e6e"
+  },
+  "within-optional" : true,
+  "advertised-within-sha256" : "4882d36a0b06be1e96f7a3b75840d355b79ad2ad356a3378fca4a344f8c92348",
+  "client-enabled-tool-filter" : [ "edit_clojure" ],
+  "advertised-input-sha256" : "61700a7457da5e84eef49843b3b868f6ab52aba759af7c7c183b1657665664cb",
+  "projection-normalization" : "none",
+  "client-within-sha256" : "4882d36a0b06be1e96f7a3b75840d355b79ad2ad356a3378fca4a344f8c92348",
+  "ok" : true
+}

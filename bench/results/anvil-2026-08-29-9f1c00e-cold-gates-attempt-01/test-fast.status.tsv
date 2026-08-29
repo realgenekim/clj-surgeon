@@ -1,0 +1,5 @@
+gate	test-fast
+exit_code	2
+started_ns	1787980061421283030
+ended_ns	1787980115213315240
+wall_ms	53792

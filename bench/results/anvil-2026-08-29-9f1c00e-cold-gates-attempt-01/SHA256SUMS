@@ -1,0 +1,6 @@
+7fda6bf2c734dece915755331e9a871a9a39fe974961a847ecf7244512552d17  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/mcp-test.status.tsv
+20963f043c064aff7da43daac0107aa82bf4c99839cfdb941a3064aac8965787  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/provenance.tsv
+713f21a0bff79b517279e1395a9027df4477328f7613ad11bae2b4b93e7d9eef  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/test-fast.status.tsv
+3482d53976964800ba594fe974656a1b32f234c6d97da04044631f7989f614d4  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/test-fast.stderr
+c7a49d2c7413604ca55157a7cfa27a80854a8682fee39873c2cbb1f2a46a5cd6  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/test-fast.stdout
+cfc9fcbf14ed188511865c357246e9f228aa13b4e4d4addac06f6f399fe1df4e  bench/results/anvil-2026-08-29-9f1c00e-cold-gates-attempt-01/test-fast.time

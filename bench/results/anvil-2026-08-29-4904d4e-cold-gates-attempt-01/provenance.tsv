@@ -1,0 +1,8 @@
+candidate_commit	4904d4ea52c1e1330bc9f8a04c8a5e393af9a758
+candidate_tree	c47f1cce0b28696acebd29d0e66973621ea79e6e
+archive_sha256	f20599eed4d47fa0754211f9d2f1c2908299839bba99edc4df38f2522a66ae9c
+host	anvil-server
+user	dev-a
+started_utc	2026-08-29T05:12:56Z
+java	openjdk version "21.0.12" 2026-07-21
+clojure	{:version "1.12.5.1664"  :config-files ["/usr/local/lib/clojure/deps.edn" "/home/dev-a/.clojure/deps.edn" ]  :config-user "/home/dev-a/.clojure/deps.edn"  :config-project "deps.edn"  :install-dir "/usr/local/lib/clojure"  :config-dir "/home/dev-a/.clojure"  :cache-dir "/home/dev-a/.clojure/.cpcache"  :force false  :repro false  :main-aliases ""  :repl-aliases ""}

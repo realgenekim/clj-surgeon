@@ -1,0 +1,1 @@
+{:transport :streamable-http, :project-root "/Users/genekim/src.local/clj-surgeon-anvil-location-cohort/bench/results/2026-08-29-candidate-edit-client-projection-4904d4e/workspace", :server :clj-surgeon, :port 51545, :host "127.0.0.1", :pid 51079, :ok true, :verification-profile-source :built-in, :url "http://127.0.0.1:51545/mcp"}

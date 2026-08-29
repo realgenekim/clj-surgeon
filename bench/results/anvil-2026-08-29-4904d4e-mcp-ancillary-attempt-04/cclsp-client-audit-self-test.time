@@ -1,0 +1,4 @@
+real_seconds=1.05
+user_seconds=0.81
+system_seconds=0.27
+max_rss_kb=15784

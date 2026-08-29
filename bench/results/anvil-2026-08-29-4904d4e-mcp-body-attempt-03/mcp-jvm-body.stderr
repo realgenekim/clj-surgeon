@@ -1,0 +1,7 @@
+Downloading: babashka/fs/0.5.30/fs-0.5.30.pom from clojars
+Downloading: babashka/process/0.6.23/process-0.6.23.pom from clojars
+Downloading: babashka/process/0.6.23/process-0.6.23.jar from clojars
+Downloading: babashka/fs/0.5.30/fs-0.5.30.jar from clojars
+clj-surgeon MCP: embedded nREPL on 43155 ( /tmp/clj-surgeon-mcp-http-test-578324891619828260/.nrepl-port )
+clj-surgeon MCP: embedded nREPL on 40789 ( /tmp/clj-surgeon-mcp-server-test-11130289879290684812/.nrepl-port )
+clj-surgeon MCP: embedded nREPL on 37453 ( /tmp/clj-surgeon-mcp-server-test-2379048655269335201/.nrepl-port )

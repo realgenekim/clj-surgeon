@@ -1,0 +1,4 @@
+cclsp already ready at http://127.0.0.1:7890/mcp
+cclsp-start transient-health regression passed
+cclsp ready at http://127.0.0.1:7890/mcp with restart-on-save TypeScript
+cclsp launch PATH regression passed

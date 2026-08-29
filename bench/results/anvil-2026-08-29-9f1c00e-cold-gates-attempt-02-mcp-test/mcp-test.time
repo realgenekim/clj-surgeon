@@ -1,0 +1,5 @@
+Command exited with non-zero status 2
+real_seconds=0.97
+user_seconds=0.75
+system_seconds=0.25
+max_rss_kb=8764

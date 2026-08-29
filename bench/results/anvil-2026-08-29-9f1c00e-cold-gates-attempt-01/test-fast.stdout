@@ -1,0 +1,315 @@
+bb test/run_all.clj
+
+Testing clj-surgeon.forms-test
+
+Testing clj-surgeon.agent-routing-test
+
+Testing clj-surgeon.outline-test
+
+Testing clj-surgeon.move-test
+
+Testing clj-surgeon.operation-algebra-test
+
+Testing clj-surgeon.move-dependency-test
+
+Testing clj-surgeon.analyze-test
+
+Testing clj-surgeon.diagnostic-delta-test
+
+Testing clj-surgeon.rename-test
+
+Testing clj-surgeon.fix-declares-test
+
+Testing clj-surgeon.extract-header-test
+
+Testing clj-surgeon.extract-test
+
+Testing clj-surgeon.failure-report-test
+
+Testing clj-surgeon.file-ops-test
+
+Testing clj-surgeon.show-form-test
+
+Testing clj-surgeon.structural-lens-test
+
+Testing clj-surgeon.syntax-var-refs-test
+
+Testing clj-surgeon.lens-query-test
+
+Testing clj-surgeon.cljc.merge-test
+
+Testing clj-surgeon.cljc.split-test
+
+Testing clj-surgeon.cljc.require-ops-test
+
+Testing clj-surgeon.cljc.analyze-test
+
+Testing clj-surgeon.edn-config-integration-test
+
+Testing clj-surgeon.edit-test
+
+Testing clj-surgeon.edit-dsl-test
+
+ERROR in (sci-provides-pure-clojure-for-structural-computation) (/tmp/clj-surgeon-cold-work.uPmk9h/repo/test/clj_surgeon/edit_dsl_test.clj:256)
+expected: (= [[:form (quote f)] :right :left :right] (dsl/compile-query "(reduce (fn [path direction]\n                     (case direction\n                       :right (right path)\n                       :left (left path)))\n                   (form 'f)\n                   [:right :left :right])"))
+  actual: clojure.lang.ExceptionInfo: Invalid Clojure edit expression
+{:error-type :invalid-edit-expression, :reason :disallowed-symbol, :expression "(reduce (fn [path direction]\n                     (case direction\n                       :right (right path)\n                       :left (left path)))\n                   (form 'f)\n                   [:right :left :right])", :allowed-symbols [* + - / < <= = == > >= and or not boolean true? false? nil? some? bit-and bit-or bit-xor bit-not bit-shift-left bit-shift-right inc dec int max min mod quot rem zero? pos? neg? even? odd? number? integer? int? nat-int? pos-int? neg-int? ratio? rational? float? decimal? compare comparator hash -> ->> as-> some-> some->> cond-> cond->> if if-let if-some when when-not when-let when-some cond condp case for let let* fn fn* quote do identity constantly comp complement partial juxt fnil every-pred some-fn apply vector vec list list* hash-map array-map sorted-map sorted-map-by hash-set sorted-set sorted-set-by set conj cons disj pop peek subvec concat into merge merge-with select-keys assoc assoc-in dissoc update update-in seq first ffirst nfirst second fnext next rest last butlast nth nthnext key val nthrest get get-in find contains? keys vals count empty empty? not-empty seq? sequential? associative? coll? counted? indexed? reversible? map? vector? set? list? map-entry? map mapv mapcat filter filterv remove keep keep-indexed map-indexed reduce reduce-kv reductions transduce sequence eduction take take-last take-nth take-while drop drop-last drop-while split-at split-with partition partition-by interleave interpose flatten tree-seq distinct dedupe sort sort-by group-by frequencies zipmap some every? not-every? not-any? range str subs format name namespace keyword symbol simple-symbol? simple-keyword? qualified-symbol? qualified-keyword? pr-str print-str println-str meta with-meta vary-meta re-pattern re-find re-matches re-seq clojure.core/partition-all clojure.core/replace form line match where right left up down outermost initializer span partition-all replace replace-span transform xray xray-one compute aggregate inspect one all expect-count analyze], :allowed-capabilities [:pure-control :collection-construction :collection-navigation :collection-transformation :higher-order-functions :predicates :numbers-and-strings :metadata :structural-builders], :allowed-forms ["(form name)" "(form name platform)" "(line positive-line)" "(match path pattern)" "(where path predicates)" "(right path)" "(left path)" "(up path)" "(down path)" "(outermost path)" "(initializer path)" "(span path n)" "(partition-all path n)" "(replace path form)" "(replace-span path & forms)" "(transform path pure-function)" "(xray path pure-function)" "(xray-one path pure-function)"], :remedy "Use one pure Clojure expression. A thread-first form and the allowed builders must return one query vector."}
+ at sci.lang.Var.invoke (lang.cljc:221)
+    sci.impl.analyzer$return_call$reify__5251.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_throw$reify__4972.eval (analyzer.cljc:1068)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4899.eval (analyzer.cljc:717)
+    sci.impl.fns$fun$arity_3__1476.invoke (fns.cljc:132)
+    clojure.lang.AFn.applyToHelper (AFn.java:160)
+    clojure.lang.AFn.applyTo (AFn.java:144)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    sci.impl.analyzer$analyze_fn_STAR_$reify__4860$f__4861.doInvoke (analyzer.cljc:605)
+    clojure.lang.RestFn.invoke (RestFn.java:439)
+    sci.impl.analyzer$return_call$reify__5249.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$return_if$reify__4933.eval (analyzer.cljc:958)
+    sci.impl.evaluator$eval_catches$fn__4330.invoke (evaluator.cljc:109)
+    clojure.lang.PersistentVector.reduce (PersistentVector.java:418)
+    clojure.core$reduce.invokeStatic (core.clj:6968)
+    sci.impl.evaluator$eval_catches.invokeStatic (evaluator.cljc:81)
+    sci.impl.evaluator$eval_try_plain.invokeStatic (evaluator.cljc:145)
+    sci.impl.evaluator$eval_try.invokeStatic (evaluator.cljc:149)
+    sci.impl.analyzer$analyze_try$reify__4965.eval (analyzer.cljc:1046)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4903.eval (analyzer.cljc:743)
+    sci.impl.analyzer$return_do$reify__4624.eval (analyzer.cljc:113)
+    sci.impl.fns$fun$arity_2__1470.invoke (fns.cljc:131)
+    sci.lang.Var.invoke (lang.cljc:219)
+    sci.impl.analyzer$return_call$reify__5247.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4899.eval (analyzer.cljc:715)
+    sci.impl.fns$fun$arity_1__1465.invoke (fns.cljc:130)
+    sci.lang.Var.invoke (lang.cljc:217)
+    sci.impl.analyzer$return_call$reify__5179.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$return_call$reify__5247.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4901.eval (analyzer.cljc:724)
+    sci.impl.evaluator$eval_try_plain.invokeStatic (evaluator.cljc:140)
+    sci.impl.evaluator$eval_try.invokeStatic (evaluator.cljc:149)
+    sci.impl.analyzer$analyze_try$reify__4965.eval (analyzer.cljc:1046)
+    sci.impl.analyzer$return_do$reify__4628.eval (analyzer.cljc:130)
+    sci.impl.fns$fun$arity_0__1461.invoke (fns.cljc:129)
+    babashka.impl.clojure.test$test_var_impl$fn__30077.invoke (test.clj:720)
+    babashka.impl.clojure.test$test_var_impl.invokeStatic (test.clj:720)
+    babashka.impl.clojure.test$test_var_impl.invoke (test.clj:711)
+    sci.lang.Var.invoke (lang.cljc:217)
+    babashka.impl.clojure.test$test_vars$fn__30104$fn__30109.invoke (test.clj:741)
+    babashka.impl.clojure.test$default_fixture.invokeStatic (test.clj:690)
+    babashka.impl.clojure.test$default_fixture.invoke (test.clj:686)
+    babashka.impl.clojure.test$test_vars$fn__30104.invoke (test.clj:741)
+    babashka.impl.clojure.test$default_fixture.invokeStatic (test.clj:690)
+    babashka.impl.clojure.test$default_fixture.invoke (test.clj:686)
+    babashka.impl.clojure.test$test_vars.invokeStatic (test.clj:737)
+    babashka.impl.clojure.test$test_all_vars.invokeStatic (test.clj:744)
+    babashka.impl.clojure.test$test_ns.invokeStatic (test.clj:766)
+    babashka.impl.clojure.test$run_tests$fn__30124.invoke (test.clj:783)
+    clojure.core$map$fn__5956.invoke (core.clj:2774)
+    clojure.lang.LazySeq.force (LazySeq.java:50)
+    clojure.lang.LazySeq.realize (LazySeq.java:87)
+    clojure.lang.LazySeq.seq (LazySeq.java:104)
+    clojure.lang.Cons.next (Cons.java:41)
+    clojure.lang.RT.boundedLength (RT.java:1810)
+    clojure.lang.RestFn.applyTo (RestFn.java:133)
+    clojure.core$apply.invokeStatic (core.clj:669)
+    babashka.impl.clojure.test$run_tests.invokeStatic (test.clj:776)
+    babashka.impl.clojure.test$run_tests.doInvoke (test.clj:776)
+    clojure.lang.RestFn.applyTo (RestFn.java:142)
+    clojure.core$apply.invokeStatic (core.clj:669)
+    babashka.impl.test$contextualize$fn__30140.doInvoke (test.clj:7)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    sci.lang.Var.applyTo (lang.cljc:71)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    sci.impl.evaluator$fn_call.invokeStatic (evaluator.cljc:412)
+    sci.impl.analyzer$return_call$reify__5319.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4899.eval (analyzer.cljc:715)
+    sci.impl.interpreter$eval_form_STAR_.invokeStatic (interpreter.cljc:60)
+    sci.impl.interpreter$eval_form.invokeStatic (interpreter.cljc:80)
+    sci.impl.interpreter$eval_string_STAR_.invokeStatic (interpreter.cljc:104)
+    sci.impl.interpreter$eval_string_STAR_.invoke (interpreter.cljc:89)
+    sci.impl.interpreter$eval_string_STAR_.invokeStatic (interpreter.cljc:91)
+    sci.core$eval_string_STAR_.invokeStatic (core.cljc:325)
+    babashka.main$exec$fn__30821$fn__30861$fn__30862.invoke (main.clj:1124)
+    babashka.main$exec$fn__30821$fn__30861.invoke (main.clj:1124)
+    babashka.main$exec$fn__30821.invoke (main.clj:1114)
+    clojure.lang.AFn.applyToHelper (AFn.java:152)
+    clojure.lang.AFn.applyTo (AFn.java:144)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    clojure.core$with_bindings_STAR_.invokeStatic (core.clj:1994)
+    clojure.core$with_bindings_STAR_.doInvoke (core.clj:1994)
+    clojure.lang.RestFn.invoke (RestFn.java:428)
+    babashka.main$exec.invokeStatic (main.clj:899)
+    babashka.main$main.invokeStatic (main.clj:1378)
+    babashka.main$main.doInvoke (main.clj:1292)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    babashka.main$_main.invokeStatic (main.clj:1404)
+    babashka.main$_main.doInvoke (main.clj:1395)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    babashka.main.main (:-1)
+    java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit (LambdaForm$DMH:-1)
+Caused by: clojure.lang.ExceptionInfo: case* is not allowed!
+{:type :sci/error, :line 1, :column 1, :file "/tmp/clj-surgeon-cold-work.uPmk9h/repo/test/run_all.clj", :phase "analysis"}
+ at sci.impl.utils$throw_error_with_location.invokeStatic (utils.cljc:69)
+    sci.impl.resolve$throw_error_with_location.invokeStatic (resolve.cljc:11)
+    sci.impl.resolve$check_permission_BANG_.invokeStatic (resolve.cljc:30)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:1919)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2295)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze_children_tail.invokeStatic (analyzer.cljc:85)
+    sci.impl.analyzer$return_do.invokeStatic (analyzer.cljc:93)
+    sci.impl.analyzer$analyze_let_STAR_.invokeStatic (analyzer.cljc:660)
+    sci.impl.analyzer$dispatch_special.invokeStatic (analyzer.cljc:1800)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:2043)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:2076)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2295)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze_children_tail.invokeStatic (analyzer.cljc:85)
+    sci.impl.analyzer$return_do.invokeStatic (analyzer.cljc:93)
+    sci.impl.analyzer$expand_fn_args_PLUS_body.invokeStatic (analyzer.cljc:345)
+    sci.impl.analyzer$analyze_fn_STAR_$fn__4832.invoke (analyzer.cljc:468)
+    clojure.lang.PersistentList.reduce (PersistentList.java:143)
+    clojure.core$reduce.invokeStatic (core.clj:6968)
+    sci.impl.analyzer$analyze_fn_STAR_.invokeStatic (analyzer.cljc:466)
+    sci.impl.analyzer$dispatch_special.invokeStatic (analyzer.cljc:1800)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:2043)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:2076)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2295)
+    sci.impl.analyzer$analyze.invoke (analyzer.cljc:2293)
+    sci.impl.analyzer$analyze_children$fn__4753.invoke (analyzer.cljc:318)
+    clojure.core$mapv$fn__8569.invoke (core.clj:7063)
+    clojure.lang.PersistentList.reduce (PersistentList.java:143)
+    clojure.core$reduce.invokeStatic (core.clj:6968)
+    clojure.core$mapv.invokeStatic (core.clj:7054)
+    sci.impl.analyzer$analyze_children.invokeStatic (analyzer.cljc:317)
+    sci.impl.analyzer$analyze_call.invokeStatic (analyzer.cljc:2103)
+    sci.impl.analyzer$analyze.invokeStatic (analyzer.cljc:2346)
+    sci.impl.interpreter$eval_form_STAR_.invokeStatic (interpreter.cljc:36)
+    sci.impl.interpreter$eval_form.invokeStatic (interpreter.cljc:80)
+    sci.impl.interpreter$eval_string_STAR_.invokeStatic (interpreter.cljc:104)
+    sci.core$eval_string_PLUS_.invokeStatic (core.cljc:331)
+    sci.core$eval_string_PLUS_.invoke (core.cljc:331)
+    sci.lang.Var.invoke (lang.cljc:221)
+    sci.impl.analyzer$return_call$reify__5251.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_call$reify__5399.eval (analyzer.cljc:2138)
+    sci.impl.analyzer$return_do$reify__4624.eval (analyzer.cljc:113)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4901.eval (analyzer.cljc:728)
+    sci.impl.evaluator$eval_try_plain.invokeStatic (evaluator.cljc:140)
+    sci.impl.evaluator$eval_try.invokeStatic (evaluator.cljc:149)
+    sci.impl.analyzer$analyze_try$reify__4965.eval (analyzer.cljc:1046)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4903.eval (analyzer.cljc:743)
+    sci.impl.analyzer$return_do$reify__4624.eval (analyzer.cljc:113)
+    sci.impl.fns$fun$arity_2__1470.invoke (fns.cljc:131)
+    sci.lang.Var.invoke (lang.cljc:219)
+    sci.impl.analyzer$return_call$reify__5247.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4899.eval (analyzer.cljc:715)
+    sci.impl.fns$fun$arity_1__1465.invoke (fns.cljc:130)
+    sci.lang.Var.invoke (lang.cljc:217)
+    sci.impl.analyzer$return_call$reify__5179.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$return_call$reify__5247.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4901.eval (analyzer.cljc:724)
+    sci.impl.evaluator$eval_try_plain.invokeStatic (evaluator.cljc:140)
+    sci.impl.evaluator$eval_try.invokeStatic (evaluator.cljc:149)
+    sci.impl.analyzer$analyze_try$reify__4965.eval (analyzer.cljc:1046)
+    sci.impl.analyzer$return_do$reify__4628.eval (analyzer.cljc:130)
+    sci.impl.fns$fun$arity_0__1461.invoke (fns.cljc:129)
+    babashka.impl.clojure.test$test_var_impl$fn__30077.invoke (test.clj:720)
+    babashka.impl.clojure.test$test_var_impl.invokeStatic (test.clj:720)
+    babashka.impl.clojure.test$test_var_impl.invoke (test.clj:711)
+    sci.lang.Var.invoke (lang.cljc:217)
+    babashka.impl.clojure.test$test_vars$fn__30104$fn__30109.invoke (test.clj:741)
+    babashka.impl.clojure.test$default_fixture.invokeStatic (test.clj:690)
+    babashka.impl.clojure.test$default_fixture.invoke (test.clj:686)
+    babashka.impl.clojure.test$test_vars$fn__30104.invoke (test.clj:741)
+    babashka.impl.clojure.test$default_fixture.invokeStatic (test.clj:690)
+    babashka.impl.clojure.test$default_fixture.invoke (test.clj:686)
+    babashka.impl.clojure.test$test_vars.invokeStatic (test.clj:737)
+    babashka.impl.clojure.test$test_all_vars.invokeStatic (test.clj:744)
+    babashka.impl.clojure.test$test_ns.invokeStatic (test.clj:766)
+    babashka.impl.clojure.test$run_tests$fn__30124.invoke (test.clj:783)
+    clojure.core$map$fn__5956.invoke (core.clj:2774)
+    clojure.lang.LazySeq.force (LazySeq.java:50)
+    clojure.lang.LazySeq.realize (LazySeq.java:87)
+    clojure.lang.LazySeq.seq (LazySeq.java:104)
+    clojure.lang.Cons.next (Cons.java:41)
+    clojure.lang.RT.boundedLength (RT.java:1810)
+    clojure.lang.RestFn.applyTo (RestFn.java:133)
+    clojure.core$apply.invokeStatic (core.clj:669)
+    babashka.impl.clojure.test$run_tests.invokeStatic (test.clj:776)
+    babashka.impl.clojure.test$run_tests.doInvoke (test.clj:776)
+    clojure.lang.RestFn.applyTo (RestFn.java:142)
+    clojure.core$apply.invokeStatic (core.clj:669)
+    babashka.impl.test$contextualize$fn__30140.doInvoke (test.clj:7)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    sci.lang.Var.applyTo (lang.cljc:71)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    sci.impl.evaluator$fn_call.invokeStatic (evaluator.cljc:412)
+    sci.impl.analyzer$return_call$reify__5319.eval (analyzer.cljc:1756)
+    sci.impl.analyzer$analyze_let_STAR_$reify__4899.eval (analyzer.cljc:715)
+    sci.impl.interpreter$eval_form_STAR_.invokeStatic (interpreter.cljc:60)
+    sci.impl.interpreter$eval_form.invokeStatic (interpreter.cljc:80)
+    sci.impl.interpreter$eval_string_STAR_.invokeStatic (interpreter.cljc:104)
+    sci.impl.interpreter$eval_string_STAR_.invoke (interpreter.cljc:89)
+    sci.impl.interpreter$eval_string_STAR_.invokeStatic (interpreter.cljc:91)
+    sci.core$eval_string_STAR_.invokeStatic (core.cljc:325)
+    babashka.main$exec$fn__30821$fn__30861$fn__30862.invoke (main.clj:1124)
+    babashka.main$exec$fn__30821$fn__30861.invoke (main.clj:1124)
+    babashka.main$exec$fn__30821.invoke (main.clj:1114)
+    clojure.lang.AFn.applyToHelper (AFn.java:152)
+    clojure.lang.AFn.applyTo (AFn.java:144)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    clojure.core$with_bindings_STAR_.invokeStatic (core.clj:1994)
+    clojure.core$with_bindings_STAR_.doInvoke (core.clj:1994)
+    clojure.lang.RestFn.invoke (RestFn.java:428)
+    babashka.main$exec.invokeStatic (main.clj:899)
+    babashka.main$main.invokeStatic (main.clj:1378)
+    babashka.main$main.doInvoke (main.clj:1292)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    clojure.core$apply.invokeStatic (core.clj:667)
+    babashka.main$_main.invokeStatic (main.clj:1404)
+    babashka.main$_main.doInvoke (main.clj:1395)
+    clojure.lang.RestFn.applyTo (RestFn.java:140)
+    babashka.main.main (:-1)
+    java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit (LambdaForm$DMH:-1)
+
+Testing clj-surgeon.cljc-existing-ops-test
+
+Testing clj-surgeon.ls-tree-test
+
+Testing clj-surgeon.outermost-test
+
+Testing clj-surgeon.owner-hypotheses-test
+
+Testing clj-surgeon.partition-all-test
+
+Testing clj-surgeon.platform-selector-test
+
+Testing clj-surgeon.quoted-var-refs-test
+
+Testing clj-surgeon.xray-test
+
+Testing clj-surgeon.help-test
+
+Testing clj-surgeon.install-test
+
+Testing clj-surgeon.intent-transaction-test
+
+Testing clj-surgeon.workspace-onboarding-test
+
+Testing clj-surgeon.recovery-test
+
+Testing clj-surgeon.cli-dispatch-test
+
+Ran 636 tests containing 5467 assertions.
+0 failures, 1 errors.

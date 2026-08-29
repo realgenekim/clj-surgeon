@@ -1,0 +1,8 @@
+candidate_commit	9f1c00eed389e93cf7f8c8a025c70b1483a36da2
+candidate_tree	ef0453ff22ef5b6f001513d336bacc60e460277a
+archive_sha256	83a19a218c49beee5e8ef838d15083b422bb022b223cc423e1151fb2ef5360b1
+host	anvil-server
+user	dev-a
+babashka	babashka v1.13.219
+started_utc	2026-08-29T05:10:28Z
+finished_utc	2026-08-29T05:10:29Z
