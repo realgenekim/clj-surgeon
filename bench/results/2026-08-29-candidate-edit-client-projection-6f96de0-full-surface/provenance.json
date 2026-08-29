@@ -1,0 +1,16 @@
+{
+  "schema": "clj-surgeon.candidate-edit-full-surface-proof.v1",
+  "candidate": {
+    "commit": "6f96de06dba56d44ddb112877a5fc9c95a570cef",
+    "tree": "87344839253be20bfe9ae45aac758a6065e886f6"
+  },
+  "harness_commit": "5893b0eb441a4300d9b1057bde412a5ed25f47e3",
+  "source_artifact": {
+    "manifest_sha256": "da636bb9db786780925c71f3f64fb102b5b6e023a31a95e4278715fa569c68a6",
+    "advertised_receipt_sha256": "847b13c7af6648618241be035dcec0e070601706551eabca883be0edbf76b89d",
+    "registry_receipt_sha256": "54ea5b365ea1054a28af8a03353ea610fc511583c9364f405bc6a41832e642f0"
+  },
+  "observer_sha256": "a3b8fc5b8259f14fb5ea0f306c24a013b78e9f8a1989adb1eee1a62c9160bc18",
+  "receipt_shape_adapter": "rename wire keys inputSchema/outputSchema to observer keys input-schema/output-schema; values unchanged",
+  "model_turn": false
+}
