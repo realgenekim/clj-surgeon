@@ -10,6 +10,8 @@ out=${2:?usage: run_injective_location_abba_anvil.sh BUNDLE OUTPUT_ROOT}
 
 control_product=24056d28fc42f071fb8948bc339a03e716eac4ef
 candidate_product=4904d4ea52c1e1330bc9f8a04c8a5e393af9a758
+control_product_tree=097f402da0f849952a85410868413b89214c35dc
+candidate_product_tree=c47f1cce0b28696acebd29d0e66973621ea79e6e
 control_run=026d0356de64d28faea7acb5c3064adc3f785322
 candidate_run=9b92d252bac342a74e1d9928bff8e35d69a65fb1
 control_tree=7fe335a1109ef869af79ab009f56953df448a515
@@ -20,6 +22,7 @@ preflight_test_sha=e5e7d89e119ca04e9c7e366f09c9cfddaa5315b503e4d9449864e943b2499
 config_writer_sha=d6adcf57c4c5113a1b2b71e14991cc5fdd5e7339e2723a032e03a01992ffd361
 scorer_sha=ff2751e5c61c0eb8f6beebe7a2821d197973c356942d14942f0a4ce04cd2ce6b
 harness_diff_sha=58b082b1daff3c66f4b401462598383f351461e5878081f692279c559dc76976
+allowed_paths='bench/run_clean_codex.sh:bench/run_mcp_profile_preflight_test.sh'
 task_sha=789809060a52d647197cf1fb5ade2cc0a76992209a0223991c7a51179f44d8e1
 capsule_sha=7d985f4d30acdf871f615b174e0f6c37338539253e6591cf898f96c26f39d4b9
 
@@ -27,6 +30,11 @@ root="$out/checkouts"
 control="$root/control"
 candidate="$root/candidate"
 mkdir -p "$root" "$out/runs" "$out/logs"
+verifier=$(cd "$(dirname "$0")" && pwd)/verify_location_abba_arm.sh
+test -x "$verifier" || {
+  printf 'ADMISSION REFUSAL: missing-immutable-ref-verifier\n' >&2
+  exit 2
+}
 
 git clone --quiet --branch experiment/anvil-location-control-run-9b92 \
   "$bundle" "$control"
@@ -44,8 +52,14 @@ test "$(git -C "$control" rev-parse HEAD^{tree})" = "$control_tree" || fail cont
 test "$(git -C "$candidate" rev-parse HEAD^{tree})" = "$candidate_tree" || fail candidate-tree
 test "$(git -C "$control" rev-parse HEAD:bench)" = "$bench_tree" || fail control-bench-tree
 test "$(git -C "$candidate" rev-parse HEAD:bench)" = "$bench_tree" || fail candidate-bench-tree
-test "$(git -C "$control" rev-parse HEAD^)" = "$control_product" || fail control-product
-test "$(git -C "$candidate" rev-parse HEAD^)" = "$candidate_product" || fail candidate-product
+"$verifier" "$control" "$control_product" "$control_product_tree" \
+  "$control_run" "$control_tree" "$bench_tree" "$harness_diff_sha" \
+  "$allowed_paths" > "$out/control-ref-admission.tsv" \
+  || fail control-ref-admission
+"$verifier" "$candidate" "$candidate_product" "$candidate_product_tree" \
+  "$candidate_run" "$candidate_tree" "$bench_tree" "$harness_diff_sha" \
+  "$allowed_paths" > "$out/candidate-ref-admission.tsv" \
+  || fail candidate-ref-admission
 test "$(sha256sum "$control/bench/run_clean_codex.sh" | awk '{print $1}')" = "$harness_sha" \
   || fail control-harness
 test "$(sha256sum "$candidate/bench/run_clean_codex.sh" | awk '{print $1}')" = "$harness_sha" \
@@ -66,25 +80,14 @@ for checkout in "$control" "$candidate"; do
   test "$(sha256sum "$checkout/bench/fixtures/edit_portfolio/submission-row-extraction-cleanup/capsule.edn" | awk '{print $1}')" = "$capsule_sha" \
     || fail capsule-hash
 done
-test "$(git -C "$control" diff --name-only "$control_product" HEAD | tr '\n' ' ')" = \
-  'bench/run_clean_codex.sh bench/run_mcp_profile_preflight_test.sh ' \
-  || fail control-derived-diff
-test "$(git -C "$candidate" diff --name-only "$candidate_product" HEAD | tr '\n' ' ')" = \
-  'bench/run_clean_codex.sh bench/run_mcp_profile_preflight_test.sh ' \
-  || fail candidate-derived-diff
-control_harness_diff=$(git -C "$control" diff --binary "$control_product" HEAD -- bench \
-  | sha256sum | awk '{print $1}')
-candidate_harness_diff=$(git -C "$candidate" diff --binary "$candidate_product" HEAD -- bench \
-  | sha256sum | awk '{print $1}')
-test "$control_harness_diff" = "$harness_diff_sha" || fail control-harness-diff-hash
-test "$candidate_harness_diff" = "$harness_diff_sha" || fail candidate-harness-diff-hash
-
 {
   printf 'host\t%s\n' "$(hostname)"
   printf 'user\t%s\n' "$(id -un)"
   printf 'started_at\t%s\n' "$(date -u +%FT%TZ)"
   printf 'control_product\t%s\n' "$control_product"
+  printf 'control_product_tree\t%s\n' "$control_product_tree"
   printf 'candidate_product\t%s\n' "$candidate_product"
+  printf 'candidate_product_tree\t%s\n' "$candidate_product_tree"
   printf 'control_run\t%s\n' "$control_run"
   printf 'candidate_run\t%s\n' "$candidate_run"
   printf 'harness_sha256\t%s\n' "$harness_sha"
