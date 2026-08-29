@@ -120,7 +120,10 @@ done
   done
 } > "$out/attempts.tsv"
 
-find "$out" -type f -not -path "$out/checkouts/*" -print0 \
+printf 'COMPLETE %s\n' "$(date -u +%FT%TZ)" | tee -a "$out/controller.log"
+find "$out" -type f \
+  -not -path "$out/checkouts/*" \
+  -not -path "$out/raw.sha256" \
+  -print0 \
   | sort -z \
   | xargs -0 sha256sum > "$out/raw.sha256"
-printf 'COMPLETE %s\n' "$(date -u +%FT%TZ)" | tee -a "$out/controller.log"
