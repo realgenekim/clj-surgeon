@@ -200,11 +200,24 @@ result tree.
 
 ## Harness blockers and operational readiness
 
-No product blocker is known. The existing portfolio harness can run the cohort
-without modification only if each arm is executed from its own exact checkout,
-as shown above. Running both arms from one checkout while changing only
-`BENCH_POST_COMMIT` is invalid because the live MCP server starts from the
-harness checkout.
+No product blocker is known. Benchmark-only commit `187094f` fixes the one
+admission blocker found during protocol design: canonical MCP runs now retain
+the Codex client registry and refuse unless its tool names equal the exact
+configured tool profile. Its harness SHA-256 is
+`fa628f13280dd6b19fed735798c5f2b5c65c504246ddbfa35cd68d3f5c20b605`.
+The harness self-test is green.
+
+Run both arms with that identical harness change. The cleanest arrangement is
+to cherry-pick `187094f` onto a control worktree at `24056d2` and separately
+onto the candidate worktree, producing two derived run commits. Before model
+launch, prove that each derived commit differs from its product commit only in
+`bench/run_clean_codex.sh` and this protocol document, and prove that the two
+derived harness files have the same SHA-256 above. Record product and derived
+run commits separately.
+
+Each arm must still execute from its own derived checkout, as shown above.
+Running both arms from one checkout while changing only `BENCH_POST_COMMIT` is
+invalid because the live MCP server starts from the harness checkout.
 
 Current Anvil catalog (2026-08-28 Pacific) shows `dev-a`, `dev-b`, and `dev-c`
 on `gpt-5.6-sol high`. Their pane IDs are ephemeral and must be read again.
