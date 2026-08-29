@@ -1,0 +1,3 @@
+2026-08-29T04:59:28.259534Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.
+    1. /Users/genekim/src.local/clj-surgeon-client-projection-6f96de0/.codex
+       To load project-local config, hooks, and exec policies, add /Users/genekim/src.local/clj-surgeon as a trusted project in /private/var/folders/wc/ltz22xt962q_f899cgl31drm0000gn/T/tmp.P7z0vsjeVi/codex-home/config.toml.

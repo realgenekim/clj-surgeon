@@ -1,0 +1,15 @@
+847b13c7af6648618241be035dcec0e070601706551eabca883be0edbf76b89d  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/advertised-tools-list.json
+f5aa9359cd1a4d427bf6c8a49311782dadff07b1b5446031251c6c06b4a29336  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/advertised.stderr
+c84603b8479aacaacbf8fd3f75b6ce97cd2d88ac72f701c973727c1cf6cbcc47  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/advertised.stdout
+f54572a8b96b43c94076c3eb4d39d7d74edebf4a0584b699007c6a86af4002fa  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/client-config.toml
+54ea5b365ea1054a28af8a03353ea610fc511583c9364f405bc6a41832e642f0  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/codex-mcp-registry.json
+7f0945e8c3f456577c63ab7382f5c8d2ca09e2d8a48d3ac4d79feaf51ad4c054  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/codex-mcp-registry.json.app-server.stderr
+fbd19cb4b7a33ee553b5118c157d96c8b2518f68559f456dc2ab9053acf55d36  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/config.stdout
+63182b23eb0033dbd993112468ef63f0938cf587179e79292b268930b9e06faf  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/mcp-ready.edn
+2174eec64a18b29d1ba26b5ea3f5923f9831c6758337e9c0ea3ccc245929b8dc  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/mcp-server.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/mcp-server.stdout
+b2d5b6a2b9d48e07648f225e338bd318fa506ef9fe3ae521d7905eb5dcfec73c  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/provenance.tsv
+1d267d7442698a4a9b07eb75fef3ef7966790cbd681fa0b66264a5eb4a33d356  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/registry.stderr
+a7c7e72f5b054264aa5bd98e06521c7d638ee510cdce4ffb9fdb7b321f4e6c4e  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/registry.stdout
+53a894cc5e2c61085cdbf6647ac81a03476eeb6a638b067bd0f95ceda14189d5  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/telemetry/d5db27cc-5a94-4adf-9ec0-a721c1c574e8.jsonl
+c046be7f93b237d63938bd32c47df6cb8d9d5a829c1c23e528c95b61a98992eb  bench/results/2026-08-29-candidate-edit-client-projection-6f96de0/verification.json
