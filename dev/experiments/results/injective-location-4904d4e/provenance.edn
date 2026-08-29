@@ -1,0 +1,36 @@
+{:schema :clj-surgeon.injective-location-offline-acceptance/v1
+ :verdict :go
+ :candidate "4904d4ea52c1e1330bc9f8a04c8a5e393af9a758"
+ :tree "c47f1cce0b28696acebd29d0e66973621ea79e6e"
+ :control "24056d28fc42f071fb8948bc339a03e716eac4ef"
+ :control-diff-sha256 "790d9ae7b0f8623c5abf91b5dfea1ecdbf1937de06535186377a4c995bea1e5e"
+ :candidate-bundle-sha256 "117e32c8747da50a9b0d7f76ed6fb584e9079400a89ec555c166959fb50a7df7"
+ :host :anvil
+ :seat :tester
+ :jvm ["-Xms64m" "-Xmx512m"]
+ :model-launched false
+ :compact
+ {:script-sha256 "9c86e821f859a1d83685ab7ec6e1fab1952d03f4dd85c348264b3f141c8e81d8"
+  :output "compact-test.out"
+  :output-sha256 "d9a06f7d0dc76501063debb22247c5e7e79da59bdf0e66786711ac341969dc61"
+  :tests 9
+  :assertions 101
+  :failures 0
+  :errors 0}
+ :raw-replay
+ {:script-sha256 "0b236de87e5380e41aae2dad02fdcf3a1aedd51f08232bfe1cee97c3ff07c4bc"
+  :output "raw-replay.out"
+  :output-sha256 "9b65bb60048b6d7bdf345c122cd5435952eea03d61cc2f37d3c51b3df04cb3fc"
+  :logical-tests 5
+  :logical-assertions 142
+  :failures 0
+  :errors 0
+  :duplicate-harness-run true
+  :duplicate-reason "The namespace self-runs on require and the harness also called run-tests."}
+ :postcondition
+ {:script-sha256 "4730d8082bc018aa67a67f1ae17fb64cd3390f053f6b9b0511295dbc96db53c8"
+  :commit-exact true
+  :tree-exact true
+  :clean true
+  :candidate-process-dead true
+  :generated-cache-removed ".cpcache"}}
