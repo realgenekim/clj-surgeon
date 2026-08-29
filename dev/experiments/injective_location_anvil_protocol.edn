@@ -1,5 +1,5 @@
 {:schema :clj-surgeon.injective-location-anvil-protocol/v1
- :status :candidate-pending
+ :status :candidate-offline-no-go
  :identity
  {:production-base-commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
   :production-base-tree "097f402da0f849952a85410868413b89214c35dc"
@@ -19,11 +19,13 @@
       :commit "24056d28fc42f071fb8948bc339a03e716eac4ef"
       :tree "097f402da0f849952a85410868413b89214c35dc"}
   :b {:role :post-normalization-candidate
-      :commit :supplied-by-surgeon1
-      :tree :must-be-pinned-before-activation
-      :allowed-diff-paths :must-match-approved-lid
-      :build-hash :must-be-pinned-before-activation
-      :spec-hash :must-match-approved-ears}}
+      :commit "7bf0d3d4063454496d26d610d1a2ff09781ff0e2"
+      :tree "7cc68f3ed87db8fc42e092e371edf01ef9f25099"
+      :binary-diff-sha256 "3d71c1696d4cc0056562173211d30f9cd2ad29e2b25875d883a0e66f577b0f17"
+      :normalizer-sha256 "6152ff9658fe15ee548a1ef031a12789a62af4414c51cc090d5b696c15255af2"
+      :retained-manifest-sha256 "3ea6005ab4deb02f24ffedee52d79934f25f0b847a85606f046ca80135f88feb"
+      :spec-sha256 "6167805053a25655bf348f991a04f25ebf110867e17e64c24ef84ae508e69206"
+      :offline-verdict :no-go}}
  :schedule
  [{:pair 1 :period 1 :run 1 :arm :a}
   {:pair 1 :period 2 :run 2 :arm :b}
@@ -90,7 +92,8 @@
  {:activation-status :blocked-until-copied-to-durable-immutable-path
   :retained-location "/tmp/clj-surgeon-namespace-replay.1Uggqs"
   :attempted-calls 8
-  :unique-request-bodies 5
+  :unique-capture-artifacts 5
+  :unique-request-bodies 4
   :role :real-first-call-adversarial-oracle
   :law "A+B resolves 7/8; A+B+C resolves 8/8; every accepted future is 51/9"
   :captures

@@ -32,9 +32,10 @@ their exact product commits.
 
 ## Evidence already frozen
 
-The retained eight-call corpus has five unique request bodies. It is still
-present under `/tmp`, and its hashes match the prior receipt. A warm replay on
-the production base reproduced the exact result:
+The retained eight-call corpus has five unique capture artifacts that
+reconstruct four unique public request bodies. It is still present under
+`/tmp`, and its hashes match the prior receipt. A warm replay on the production
+base reproduced the exact result:
 
 ```text
 original laws A+B      7/8 exact futures
@@ -45,7 +46,8 @@ all negative cases     refused
 
 The `/tmp` location is not durable evidence. It is an activation blocker, not
 an acceptable Anvil input. Before a model token is spent, the eight named calls,
-their five unique bodies, roles, multiplicities, byte counts, paths, and hashes
+their five capture artifacts and four request bodies, roles, multiplicities,
+byte counts, paths, and hashes
 must be copied into an immutable retained artifact and verified against this
 receipt. Replay N=8 and fresh model N=4 are different strata; they must never be
 reported as N=12.
