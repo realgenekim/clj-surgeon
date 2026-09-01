@@ -258,9 +258,9 @@ successful-sibling continuation are the active bounded slice ; they preserve
 proved read work without granting selector, retry, or write authority.
 # Refusal Recoverability
 
-## MCP-OP-OWNER-001: Owner mismatch vocabulary
+## Owner mismatch vocabulary
 
-[ ] **When** a write request scopes a change to a named form, defmethod
+- [x] **MCP-OP-OWNER-001**: **When** a write request scopes a change to a named form, defmethod
 dispatch, or namespace owner and any implicated file resolves that selector to
 zero or several owners, **the system shall** refuse before mutation with the
 existing `change-owner-mismatch` error and a bounded `owner_diagnostic` that
@@ -272,9 +272,9 @@ The diagnostic shall contain no source text, current fingerprint, generated
 request, retry authority, or write authority. It shall publish at most 128
 candidate rows and remain subject to the ordinary result-size budget.
 
-## MCP-OP-OWNER-002: Overlap containment
+## Overlap containment
 
-[ ] **When** two write intents overlap, **the system shall** refuse before
+- [x] **MCP-OP-OWNER-002**: **When** two write intents overlap, **the system shall** refuse before
 mutation with the existing `overlapping-intents` error and one closed
 `containment` object that identifies the outer file, owner kind, owner name,
 outer change ID, every contained conflicting change ID with kind and line
@@ -285,9 +285,9 @@ bounds, and exactly one relation from `replaced-owner-contains-edit`,
 The containment evidence shall contain no source text, current fingerprint,
 generated request, retry authority, or write authority.
 
-## MCP-OP-OWNER-004: Public commit cause type
+## Public commit cause type
 
-[ ] **When** a rollback or write refusal carries an internal cause error type,
+- [x] **MCP-OP-OWNER-004**: **When** a rollback or write refusal carries an internal cause error type,
 **the system shall** publish `cause_error_type` from the closed vocabulary
 `source-hash-mismatch`, `read-back-hash-mismatch`,
 `target-parent-create-failed`, `target-already-exists`,

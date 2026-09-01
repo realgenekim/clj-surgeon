@@ -1006,7 +1006,7 @@
            owner (assoc :owner owner)))
        changes)
      :expect expect}
-     ;; @spec MCP-OP-EDIT-031
+    ;; @spec MCP-OP-EDIT-031
     (seq create-files)
     (assoc :create-files
            (mapv #(select-keys % [:file :content]) create-files))))
@@ -1136,7 +1136,9 @@
 
 (defn normalize-refusal
   "Return the stable, compact refusal surface used by the MCP callback."
-  ;; @spec MCP-OP-OWNER-001 MCP-OP-OWNER-002 MCP-OP-OWNER-004
+  ;; @spec MCP-OP-OWNER-001
+  ;; @spec MCP-OP-OWNER-002
+  ;; @spec MCP-OP-OWNER-004
   [result]
   (let [error-type (or (:error-type result)
                        (some-> (:error_type result) keyword))
