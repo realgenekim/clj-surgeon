@@ -256,3 +256,57 @@ Exact read correction authority, executable retries, explicit clue resolution
 and declarative read missions remain deferred. Stateless hash guards and inline
 successful-sibling continuation are the active bounded slice ; they preserve
 proved read work without granting selector, retry, or write authority.
+# Refusal Recoverability
+
+## MCP-OP-OWNER-001: Owner mismatch vocabulary
+
+[ ] **When** a write request scopes a change to a named form, defmethod
+dispatch, or namespace owner and any implicated file resolves that selector to
+zero or several owners, **the system shall** refuse before mutation with the
+existing `change-owner-mismatch` error and a bounded `owner_diagnostic` that
+names the rejected selector, every examined implicated file, each file's actual
+match count, and deterministic name-and-kind-only owner candidates, including
+explicit available, returned, and omitted counts.
+
+The diagnostic shall contain no source text, current fingerprint, generated
+request, retry authority, or write authority. It shall publish at most 128
+candidate rows and remain subject to the ordinary result-size budget.
+
+## MCP-OP-OWNER-002: Overlap containment
+
+[ ] **When** two write intents overlap, **the system shall** refuse before
+mutation with the existing `overlapping-intents` error and one closed
+`containment` object that identifies the outer file, owner kind, owner name,
+outer change ID, every contained conflicting change ID with kind and line
+bounds, and exactly one relation from `replaced-owner-contains-edit`,
+`deleted-owner-contains-replacement`, `duplicate-owner-target`, or
+`same-boundary-insertion`.
+
+The containment evidence shall contain no source text, current fingerprint,
+generated request, retry authority, or write authority.
+
+## MCP-OP-OWNER-004: Public commit cause type
+
+[ ] **When** a rollback or write refusal carries an internal cause error type,
+**the system shall** publish `cause_error_type` from the closed vocabulary
+`source-hash-mismatch`, `read-back-hash-mismatch`,
+`target-parent-create-failed`, `target-already-exists`,
+`target-ancestor-changed`, `result-hash-mismatch`, `target-delete-failed`, or
+`transaction-write-exception`; an unrecognized internal cause shall publish as
+`transaction-write-exception`.
+
+The public cause shall not expose exception text and shall not change success
+results, the refusal error type, or next-action semantics.
+
+## Refusal recoverability invariants
+
+[ ] **While** any refusal above is returned, **the system shall** report
+`mutation_attempted` false and `write_authority` false and shall leave every
+workspace byte unchanged.
+
+| Misreading | Permanent witness |
+|---|---|
+| Empty owner matches mean no useful candidates exist. | A wrong-owner write refusal names the bounded actual owner vocabulary. |
+| The two change IDs in an overlap are enough to repair it. | An overlap refusal identifies outer ownership, inner changes, and their closed relation. |
+| A generic transaction failure is sufficient for every create race. | The publication-race and changed-parent create probes expose distinct closed `cause_error_type` values. |
+| Refusal evidence may be replayed as authority. | Refusal tests pin false mutation and write authority and unchanged bytes; no retry request or current fingerprint is emitted. |

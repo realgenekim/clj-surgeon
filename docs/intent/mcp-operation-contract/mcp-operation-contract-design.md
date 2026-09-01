@@ -1286,3 +1286,86 @@ continuation. The current slice deliberately retains no server state.
 - [Closed-relation product seam audit] (../../observations/2026-08-29-symbol-migration-require-change-product-seam-audit.md)
 - [Correct flat-control causal protocol] (../../observations/2026-08-29-correct-flat-control-and-relation-causal-protocol.md)
 - CLI/MCP receipt issue: `clj-surgeon-9xi`
+# Refusal Recoverability
+
+Write refusals are repair interfaces. A refusal must contain enough bounded,
+structured evidence for a caller to repair the rejected request and re-emit it
+once without rereading the workspace, guessing an owner, or resending the
+unchanged request. This evidence is diagnostic only: it never grants selection
+or write authority.
+
+## Owner mismatch evidence
+
+When a named form, defmethod dispatch, or namespace owner resolves to zero or
+several owners, the refusal includes `owner_diagnostic`:
+
+```clojure
+{:declared_owner <the rejected owner selector>
+ :files [{:file "workspace-relative/path.clj"
+          :actual_count 0
+          :available 3
+          :returned 3
+          :omitted 0
+          :candidates [{:owner_name "alpha" :owner_kind "defn"}
+                       {:owner_name "beta" :owner_kind "defmethod"}
+                       {:owner_name "smoke.core" :owner_kind "ns"}]}]}
+```
+
+The `files` rows follow request file order. Candidate rows follow source order,
+contain names and kinds only, and are capped at 128 rows across the diagnostic
+and by the ordinary MCP result budget. `available`, `returned`, and `omitted`
+make truncation explicit. The diagnostic covers each implicated file that was
+examined for the rejected owner request. It contains no source text, line text,
+current fingerprint, retry request, or authority token.
+
+## Overlap containment evidence
+
+An `overlapping-intents` refusal includes exactly one `containment` object for
+the first conflicting pair in deterministic edit order:
+
+```clojure
+{:outer {:file "workspace-relative/path.clj"
+         :owner_kind "defn"
+         :owner_name "value"
+         :change_id "delete-value"}
+ :inner [{:change_id "edit-value"
+          :kind "replace"
+          :line 10
+          :end_line 10}]
+ :relation "deleted-owner-contains-replacement"}
+```
+
+`relation` is one of `replaced-owner-contains-edit`,
+`deleted-owner-contains-replacement`, `duplicate-owner-target`, or
+`same-boundary-insertion`. The outer identity and inner change IDs identify the
+pair to split or reorder. Containment is evidence only and contains no source,
+generated retry, current fingerprint, or write authority.
+
+## Commit cause evidence
+
+A rollback or write refusal that has a kernel cause publishes
+`cause_error_type`. Its closed public vocabulary is:
+
+```text
+source-hash-mismatch
+read-back-hash-mismatch
+target-parent-create-failed
+target-already-exists
+target-ancestor-changed
+result-hash-mismatch
+target-delete-failed
+transaction-write-exception
+```
+
+An unrecognized internal cause is published as
+`transaction-write-exception`; arbitrary exception types do not extend the
+public vocabulary. The field distinguishes recoverable request/environment
+conditions without publishing exception messages, source, or executable retry
+material.
+
+## Shared refusal invariants
+
+These scars do not alter success shapes. Every refusal remains non-mutating:
+`mutation_attempted` is false, `write_authority` is false, and workspace bytes
+remain unchanged. Recovery evidence is never accepted as authority by a later
+request. Existing error types and next-action semantics remain unchanged.
