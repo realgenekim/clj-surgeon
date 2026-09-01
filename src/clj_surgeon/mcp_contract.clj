@@ -1006,7 +1006,7 @@
            owner (assoc :owner owner)))
        changes)
      :expect expect}
-    ;; @spec MCP-OP-EDIT-031
+     ;; @spec MCP-OP-EDIT-031
     (seq create-files)
     (assoc :create-files
            (mapv #(select-keys % [:file :content]) create-files))))
@@ -1090,8 +1090,53 @@
 
     :else value))
 
+(defn- public-refusal-data
+  [value]
+  (cond
+    (map? value)
+    (into {}
+          (map (fn [[key child]]
+                 [(if (keyword? key)
+                    (keyword (str/replace (name key) "-" "_"))
+                    key)
+                  (public-refusal-data child)]))
+          value)
+
+    (vector? value)
+    (mapv public-refusal-data value)
+
+    (sequential? value)
+    (mapv public-refusal-data value)
+
+    (keyword? value)
+    (name value)
+
+    (symbol? value)
+    (str value)
+
+    :else value))
+
+(def ^:private public-cause-error-types
+  #{"source-hash-mismatch"
+    "read-back-hash-mismatch"
+    "target-parent-create-failed"
+    "target-already-exists"
+    "target-ancestor-changed"
+    "result-hash-mismatch"
+    "target-delete-failed"
+    "transaction-write-exception"})
+
+(defn- public-cause-error-type
+  [value]
+  (when value
+    (let [error-type (if (keyword? value) (name value) (str value))]
+      (if (contains? public-cause-error-types error-type)
+        error-type
+        "transaction-write-exception"))))
+
 (defn normalize-refusal
   "Return the stable, compact refusal surface used by the MCP callback."
+  ;; @spec MCP-OP-OWNER-001 MCP-OP-OWNER-002 MCP-OP-OWNER-004
   [result]
   (let [error-type (or (:error-type result)
                        (some-> (:error_type result) keyword))
@@ -1101,6 +1146,9 @@
         change-id (let [value (:change-id result)]
                     (if (keyword? value) (name value) value))
         field (:field result)
+        cause-error-type
+        (public-cause-error-type
+          (or (:cause-error-type result) (:cause_error_type result)))
         remedy (or
                  (:remedy result)
                  (when (and (= :overlapping-intents error-type)
@@ -1125,6 +1173,8 @@
         {:ok false
          :error_type (if (keyword? error-type) (name error-type) (str error-type))
          :error (or (:error result) "apply_clojure_changes refused")
+         :mutation_attempted false
+         :write_authority false
          :source_unchanged
          (cond
            (contains? result :source-unchanged)
@@ -1173,10 +1223,12 @@
       (contains? result :verification)
       (assoc :verification (compact-verification (:verification result)))
       (contains? result :cause-error) (assoc :cause_error (:cause-error result))
-      (contains? result :mutation-attempted)
-      (assoc :mutation_attempted (:mutation-attempted result))
-      (contains? result :write-authority)
-      (assoc :write_authority (:write-authority result))
+      cause-error-type (assoc :cause_error_type cause-error-type)
+      (contains? result :owner-diagnostic)
+      (assoc :owner_diagnostic
+             (public-refusal-data (:owner-diagnostic result)))
+      (contains? result :containment)
+      (assoc :containment (public-refusal-data (:containment result)))
       (contains? result :genuine-unknowns)
       (assoc :genuine_unknowns
              (public-extraction-data (:genuine-unknowns result)))

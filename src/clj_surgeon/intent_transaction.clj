@@ -674,7 +674,37 @@
           []
           (mapcat :files intents)))
 
+(def ^:private max-owner-diagnostic-candidates 128)
+
+(defn- owner-candidate
+  [{:keys [name type source]}]
+  (let [owner-name (or name
+                       (when (= 'ns type)
+                         (some-> source
+                                 z/of-string
+                                 z/down
+                                 z/right
+                                 z/sexpr)))]
+    (when (and owner-name type)
+      {:owner-name owner-name
+       :owner-kind (keyword (clojure.core/name type))})))
+
+(defn- owner-diagnostic
+  [file declared-owner actual-count records]
+  (let [all-candidates (into [] (keep owner-candidate) records)
+        available (count all-candidates)
+        candidates (into [] (take max-owner-diagnostic-candidates) all-candidates)
+        returned (count candidates)]
+    {:declared-owner declared-owner
+     :files [{:file file
+              :actual-count actual-count
+              :available available
+              :returned returned
+              :omitted (- available returned)
+              :candidates candidates}]}))
+
 (defn- scoped-owner-records!
+  ;; @spec MCP-OP-OWNER-001
   [source file {:keys [forms owner intent-index id]}]
   (let [records (outline/top-level-form-records file source)]
     (cond
@@ -708,6 +738,8 @@
                           :file file
                           :owner form-owner
                           :actual-count (count matches)
+                          :owner-diagnostic
+                          (owner-diagnostic file form-owner (count matches) records)
                           :candidates (mapv #(select-keys %
                                                           [:type :name :platforms
                                                            :line :end-line])
@@ -741,7 +773,9 @@
                     :change-id id
                     :file file
                     :owner owner
-                    :actual-count (count matches)}))
+                    :actual-count (count matches)
+                    :owner-diagnostic
+                    (owner-diagnostic file owner (count matches) records)}))
         matches)
 
       :else nil)))
@@ -778,6 +812,8 @@
                                :intent-index intent-index
                                :change-id id
                                :owner (owner-identity owner-record)
+                               ::owner-kind
+                               (some-> owner-record :type name keyword)
                                :file file)
                   (= :delete operator) (assoc :delete true)
                   target-owner (assoc :insert-side insert-side
@@ -818,6 +854,8 @@
                            {:intent-index intent-index
                             :change-id id
                             :owner (owner-identity containing)
+                            ::owner-kind
+                            (some-> containing :type name keyword)
                             :file file
                             :address {:preorder preorder}
                             :path (location-path candidate)
@@ -1056,7 +1094,59 @@
   [left right]
   (<= (:address-preorder right) (:end-preorder left)))
 
+(defn- edit-kind
+  [edit]
+  (cond
+    (:delete edit) :delete
+    (:insert-side edit) :insert
+    :else :replace))
+
+(defn- edit-owner-name
+  [edit]
+  (let [owner (:owner edit)]
+    (or (when (map? owner) (:name owner))
+        owner
+        "<root>")))
+
+(defn- overlap-containment
+  [file left right]
+  (let [same-boundary? (and (= (:address-preorder left)
+                               (:address-preorder right))
+                            (= (:end-preorder left)
+                               (:end-preorder right)))
+        [outer inner] (if (>= (:end-preorder left) (:end-preorder right))
+                        [left right]
+                        [right left])
+        relation (cond
+                   (and same-boundary?
+                        (= :insert (edit-kind outer))
+                        (= :insert (edit-kind inner)))
+                   :same-boundary-insertion
+
+                   same-boundary?
+                   :duplicate-owner-target
+
+                   (= :delete (edit-kind outer))
+                   :deleted-owner-contains-replacement
+
+                   :else
+                   :replaced-owner-contains-edit)]
+    {:outer {:file file
+             :owner-kind (or (::owner-kind outer) :root)
+             :owner-name (edit-owner-name outer)
+             :change-id (:change-id outer)}
+     :inner [{:change-id (:change-id inner)
+              :kind (edit-kind inner)
+              :line (:line inner)
+              :end-line (:end-line inner)}]
+     :relation relation}))
+
+(defn- diagnostic-edit
+  [edit]
+  (dissoc edit :address-preorder ::owner-kind))
+
 (defn- assert-disjoint-edits!
+  ;; @spec MCP-OP-OWNER-002
   [file edits]
   (let [ordered (->> edits
                      (map #(assoc % :address-preorder
@@ -1071,9 +1161,10 @@
                   :intent-indexes [(:intent-index left)
                                    (:intent-index right)]
                   :change-ids [(:change-id left) (:change-id right)]
-                  :edits [(dissoc left :address-preorder)
-                          (dissoc right :address-preorder)]})))
-    (mapv #(dissoc % :address-preorder) ordered)))
+                  :containment (overlap-containment file left right)
+                  :edits [(diagnostic-edit left)
+                          (diagnostic-edit right)]})))
+    (mapv diagnostic-edit ordered)))
 
 (defn- replacement-node
   [source]
