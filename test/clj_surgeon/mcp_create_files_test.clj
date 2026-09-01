@@ -433,6 +433,8 @@
                         {"create_files" [{"file" "src/foreign.clj"
                                           "content" "(ns should-not-win)\n"}]}))]
         (is (false? (:ok result)))
+        ;; @spec MCP-OP-OWNER-004
+        (is (= "transaction-write-exception" (:cause_error_type result)))
         (is (= foreign-bytes (slurp target))))
       (finally
         (delete-tree! root)))))
@@ -477,6 +479,8 @@
                   "create_files" [{"file" "src/late/nested/escaped.clj"
                                    "content" "(ns escaped)\n"}]}))]
         (is (false? (:ok result)))
+        ;; @spec MCP-OP-OWNER-004
+        (is (= "target-ancestor-changed" (:cause_error_type result)))
         (is (false? @outside-directory-observed?)
             "confinement refusal must precede every directory creation")
         (is (= original (slurp source-file)))

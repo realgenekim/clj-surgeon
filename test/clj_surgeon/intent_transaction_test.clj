@@ -476,6 +476,24 @@
         (let [result (transaction/compile-transaction sources spec)]
           (is (= error (:error-type result)))
           (is (nil? (:future-sources result))))))
+    ;; @spec MCP-OP-OWNER-001
+    (testing "unknown owners expose the bounded actual owner vocabulary"
+      (let [result (transaction/compile-transaction
+                     sources
+                     (change-spec [(assoc valid :forms ['missing])]
+                                  valid-expect))]
+        (is (= :change-owner-mismatch (:error-type result)))
+        (is (= {:declared-owner 'missing
+                :files [{:file "src/a.clj"
+                         :actual-count 0
+                         :available 3
+                         :returned 3
+                         :omitted 0
+                         :candidates [{:owner-name 'app.a :owner-kind :ns}
+                                      {:owner-name 'one :owner-kind :defn}
+                                      {:owner-name 'two :owner-kind :defn}]}]}
+               (:owner-diagnostic result)))
+        (is (nil? (:future-sources result)))))
     (testing "parse refusals name the change, field, and complete-input failure"
       (let [incomplete (transaction/compile-transaction
                          sources
@@ -512,6 +530,17 @@
     (is (= "src/a.clj" (:file result)))
     (is (= #{0 1} (set (:intent-indexes result))))
     (is (= [:outer :inner] (:change-ids result)))
+    ;; @spec MCP-OP-OWNER-002
+    (is (= {:outer {:file "src/a.clj"
+                    :owner-kind :def
+                    :owner-name 'value
+                    :change-id :outer}
+            :inner [{:change-id :inner
+                     :kind :replace
+                     :line 2
+                     :end-line 2}]
+            :relation :replaced-owner-contains-edit}
+           (:containment result)))
     (is (nil? (:future-sources result)))))
 
 (deftest metadata-reader-syntax-and-token-spelling-are-exact

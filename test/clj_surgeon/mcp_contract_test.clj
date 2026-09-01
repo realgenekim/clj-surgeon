@@ -703,13 +703,59 @@
     (is (= ["expect" "files" "find" "forms" "id" "replace"]
            (:allowed result)))
     (is (:source_unchanged result)))
+  ;; @spec MCP-OP-OWNER-001
+  (let [result (contract/normalize-refusal
+                 {:error-type :change-owner-mismatch
+                  :owner-diagnostic
+                  {:declared-owner 'missing
+                   :files [{:file "src/a.clj"
+                            :actual-count 0
+                            :available 3
+                            :returned 3
+                            :omitted 0
+                            :candidates [{:owner-name 'app.a :owner-kind :ns}
+                                         {:owner-name 'one :owner-kind :defn}
+                                         {:owner-name 'two :owner-kind :defn}]}]}})]
+    (is (= {:declared_owner "missing"
+            :files [{:file "src/a.clj"
+                     :actual_count 0
+                     :available 3
+                     :returned 3
+                     :omitted 0
+                     :candidates [{:owner_name "app.a" :owner_kind "ns"}
+                                  {:owner_name "one" :owner_kind "defn"}
+                                  {:owner_name "two" :owner_kind "defn"}]}]}
+           (:owner_diagnostic result)))
+    (is (false? (:mutation_attempted result)))
+    (is (false? (:write_authority result))))
+  ;; @spec MCP-OP-OWNER-002
   (let [result (contract/normalize-refusal
                  {:error-type :overlapping-intents
                   :error "Changes overlap in src/app.clj"
                   :change-ids [:namespace :render]
                   :intent-indexes [0 2]
+                  :containment
+                  {:outer {:file "src/app.clj"
+                           :owner-kind :defn
+                           :owner-name 'render
+                           :change-id :namespace}
+                   :inner [{:change-id :render
+                            :kind :replace
+                            :line 8
+                            :end-line 9}]
+                   :relation :replaced-owner-contains-edit}
                   :source-unchanged true})]
     (is (= ["namespace" "render"] (:change_ids result)))
+    (is (= {:outer {:file "src/app.clj"
+                    :owner_kind "defn"
+                    :owner_name "render"
+                    :change_id "namespace"}
+            :inner [{:change_id "render"
+                     :kind "replace"
+                     :line 8
+                     :end_line 9}]
+            :relation "replaced-owner-contains-edit"}
+           (:containment result)))
     (is (= [0 2] (:change_indexes result)))
     (is (str/includes? (:remedy result) "namespace and render"))
     (is (:source_unchanged result)))
