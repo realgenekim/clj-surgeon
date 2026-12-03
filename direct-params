@@ -1,0 +1,195 @@
+{:remedies
+ {:list-forms
+  {:operation :ls,
+   :reason "List available top-level forms and line ranges",
+   :command
+   "clj-surgeon :op :ls :file src/clj_surgeon/mcp_contract.clj",
+   :command-args
+   ["clj-surgeon"
+    ":op"
+    ":ls"
+    ":file"
+    "src/clj_surgeon/mcp_contract.clj"]}},
+ :available-owners-omitted 0,
+ :selector {:form editor-gestures-},
+ :error-type :form-not-found,
+ :available-owners-truncated false,
+ :available-owners-returned 68,
+ :available-form-count 68,
+ :available-owners
+ ["direct-contract"
+  "top-fields"
+  "required-top-fields"
+  "change-fields"
+  "required-change-fields"
+  "change-expect-fields"
+  "required-change-expect-fields"
+  "aggregate-expect-fields"
+  "required-aggregate-expect-fields"
+  "owner-fields"
+  "required-owner-fields"
+  "form-owner-fields"
+  "required-form-owner-fields"
+  "rename-fields"
+  "required-rename-fields"
+  "entry-fields"
+  "required-entry-fields"
+  "editor-gesture-contract"
+  "editor-top-fields"
+  "required-editor-top-fields"
+  "editor-fields"
+  "required-editor-fields"
+  "editor-within-fields"
+  "required-editor-within-fields"
+  "editor-program-fields"
+  "required-editor-program-fields"
+  "editor-program-expect-fields"
+  "required-editor-program-expect-fields"
+  "editor-deletion-fields"
+  "required-editor-deletion-fields"
+  "supported-source-extensions"
+  "prewrite-error-types"
+  "field-name"
+  "field"
+  "present?"
+  "without-field"
+  "refuse!"
+  "validate-fields!"
+  "nonblank-string!"
+  "nonempty-array!"
+  "positive-integer!"
+  "relative-source-path?"
+  "source-path!"
+  "edn-path?"
+  "clojure-source-path!"
+  "validate-count-map!"
+  "complete-insertion-forms"
+  "malformed-insertion-retry-template"
+  "validate-change!"
+  "json-containers->clj"
+  "extraction-fields"
+  "extraction-expect-fields"
+  "nonnegative-integer!"
+  "validate-extraction-tool-params"
+  "derived-aggregate-expect"
+  "validate-direct-tool-params"
+  "editor-gestures->direct-params"
+  "validate-tool-params"
+  "tool-params->transaction"
+  "normalized-root"
+  "relative-path"
+  "bounded-text"
+  "compact-verification"
+  "verification-remedy"
+  "public-extraction-data"
+  "normalize-refusal"
+  "normalize-success-receipt"
+  "classify-kernel-result"],
+ :file "src/clj_surgeon/mcp_contract.clj",
+ :operation :show-form,
+ :selection-failures
+ [{:requested-owner "editor-gestures-",
+   :failure-kind :form-not-found,
+   :match-count 0,
+   :hypotheses
+   [{:owner "editor-gesture-contract",
+     :rank 1,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 35,
+     :end-line 35}
+    {:owner "editor-gestures->direct-params",
+     :rank 2,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "defn-",
+     :platforms ["clj"],
+     :line 624,
+     :end-line 816}
+    {:owner "editor-fields",
+     :rank 3,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 40,
+     :end-line 41}
+    {:owner "editor-top-fields",
+     :rank 4,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 36,
+     :end-line 37}
+    {:owner "editor-deletion-fields",
+     :rank 5,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 56,
+     :end-line 57}
+    {:owner "editor-program-fields",
+     :rank 6,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 48,
+     :end-line 49}
+    {:owner "editor-within-fields",
+     :rank 7,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 44,
+     :end-line 45}
+    {:owner "editor-program-expect-fields",
+     :rank 8,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 52,
+     :end-line 53}
+    {:owner "required-editor-deletion-fields",
+     :rank 9,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 58,
+     :end-line 59}
+    {:owner "required-editor-top-fields",
+     :rank 10,
+     :ranking-basis :normalized-levenshtein,
+     :authority false,
+     :type "def",
+     :platforms ["clj"],
+     :line 38,
+     :end-line 39}],
+   :hypotheses-returned 10,
+   :hypotheses-omitted 58,
+   :hypotheses-truncated true}],
+ :candidate-limit 10,
+ :available-owner-count 68,
+ :candidates-truncated true,
+ :error "Top-level form not found: editor-gestures-",
+ :source-hash
+ "8057d26a46e1024277a7a968e11c534b7c24db79562cb3df6a5a7f18df06c99e",
+ :match-count 0,
+ :form-candidates
+ ["editor-gesture-contract"
+  "editor-gestures->direct-params"
+  "editor-fields"
+  "editor-top-fields"
+  "editor-deletion-fields"
+  "editor-program-fields"
+  "editor-within-fields"
+  "editor-program-expect-fields"
+  "required-editor-deletion-fields"
+  "required-editor-top-fields"]}
