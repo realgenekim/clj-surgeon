@@ -294,15 +294,6 @@
           (seq (nul-separated-paths (:out result)))))
       (catch Exception _e nil))))
 
-(defn- one-spelling-per-file
-  "Drop a file that is listed again under another spelling or through a link."
-  [files]
-  (vals (reduce (fn [seen file]
-                  (let [real (try (str (fs/real-path file)) (catch Exception _e file))]
-                    (if (contains? seen real) seen (assoc seen real file))))
-                {}
-                files)))
-
 (defn- discover-projects
   "Find projects under dir via build files. Returns [{:name :root :files}].
    Falls back to recursive scan if no build files found."
@@ -319,8 +310,7 @@
                         clj-files (->> src-paths
                                        (mapcat #(find-clj-files (fs/path root %)))
                                        (map str)
-                                       sort
-                                       one-spelling-per-file
+                                       distinct
                                        sort
                                        vec)]
                     {:name (str (fs/file-name root-path))
