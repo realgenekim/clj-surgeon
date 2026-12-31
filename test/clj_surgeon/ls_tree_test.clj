@@ -289,18 +289,25 @@
         (fs/delete-tree tmp-dir)))))
 
 (deftest test-integration-several-build-files-in-one-root
-  (let [tmp-dir (str (fs/create-temp-dir {:prefix "ls-tree-test"}))]
-    (try
-      (doseq [[path text] {"deps.edn" "{:paths [\"src\"]}"
-                           "bb.edn" "{:paths [\"script\"]}"
-                           "src/a/core.clj" "(ns a.core)\n(defn main-fn [] 1)\n"
-                           "script/a/tasks.clj" "(ns a.tasks)\n(defn task-fn [] 1)\n"}]
-        (fs/create-dirs (fs/parent (fs/path tmp-dir path)))
-        (spit (str (fs/path tmp-dir path)) text))
-      (let [result (core/run-ls-tree {:dir tmp-dir})]
-        (is (= 1 (count (re-seq #"main-fn" result))))
-        (is (= 1 (count (re-seq #"task-fn" result)))))
-      (finally (fs/delete-tree tmp-dir)))))
+  (doseq [[deps bb] [["{:paths [\"src\"]}" "{:paths [\"script\"]}"]
+                     ["{:paths [\"src\"]}" "{:paths [\".\"]}"]
+                     ["{:paths [\"src\"]}" "{:paths [\"./src\" \"script/\" \"link\"]}"]
+                     ["{:paths [:main] :aliases {:main [\"src\"]}}" "{:paths [\"script\"]}"]
+                     ["{:paths 42}" "{:paths [\"script\"]}"]]]
+    (testing (str deps " and " bb)
+      (let [tmp-dir (str (fs/create-temp-dir {:prefix "ls-tree-test"}))]
+        (try
+          (doseq [[path text] {"deps.edn" deps
+                               "bb.edn" bb
+                               "src/a/core.clj" "(ns a.core)\n(defn main-fn [] 1)\n"
+                               "script/a/tasks.clj" "(ns a.tasks)\n(defn task-fn [] 1)\n"}]
+            (fs/create-dirs (fs/parent (fs/path tmp-dir path)))
+            (spit (str (fs/path tmp-dir path)) text))
+          (fs/create-sym-link (fs/path tmp-dir "link") (fs/path tmp-dir "src"))
+          (let [result (core/run-ls-tree {:dir tmp-dir})]
+            (is (= 1 (count (re-seq #"main-fn" result))))
+            (is (= 1 (count (re-seq #"task-fn" result)))))
+          (finally (fs/delete-tree tmp-dir)))))))
 
 (deftest test-integration-no-deps-edn-fallback
   (let [tmp-dir (str (fs/create-temp-dir {:prefix "ls-tree-test"}))]

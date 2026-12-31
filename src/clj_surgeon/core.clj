@@ -237,16 +237,28 @@
           []))
       (catch Exception _e []))))
 
+(defn- declared-paths
+  "The entries of a `:paths` or `:source-paths` value, [\"src\"] when it is not a
+   list. A keyword entry of deps.edn stands for the paths of that alias."
+  [paths aliases]
+  (if (sequential? paths)
+    (->> paths
+         (mapcat #(let [alias-paths (get aliases %)]
+                    (if (sequential? alias-paths) alias-paths [%])))
+         (filter string?)
+         vec)
+    ["src"]))
+
 (defn source-paths-from-config
   "Pure: given a build filename and its parsed content, return source paths.
    Defaults to [\"src\"] when paths not specified."
   [filename content]
   (case filename
-    "deps.edn"    (or (:paths content) ["src"])
-    "bb.edn"      (or (:paths content) ["src"])
+    "deps.edn"    (declared-paths (:paths content) (:aliases content))
+    "bb.edn"      (declared-paths (:paths content) nil)
     "project.clj" (let [kvs (drop 3 content)
                         m (apply hash-map kvs)]
-                    (or (:source-paths m) ["src"]))
+                    (declared-paths (:source-paths m) nil))
     ["src"]))
 
 (defn- extract-source-paths
@@ -254,7 +266,8 @@
   [build-file]
   (try
     (source-paths-from-config (str (fs/file-name build-file))
-                              (read-string (slurp (str build-file))))
+                              (binding [*read-eval* false]
+                                (read-string (slurp (str build-file)))))
     (catch Exception _e ["src"])))
 
 ;; @spec MCP-OP-SHELL-ARGV-003
@@ -281,6 +294,15 @@
           (seq (nul-separated-paths (:out result)))))
       (catch Exception _e nil))))
 
+(defn- one-spelling-per-file
+  "Drop a file that is listed again under another spelling or through a link."
+  [files]
+  (vals (reduce (fn [seen file]
+                  (let [real (try (str (fs/real-path file)) (catch Exception _e file))]
+                    (if (contains? seen real) seen (assoc seen real file))))
+                {}
+                files)))
+
 (defn- discover-projects
   "Find projects under dir via build files. Returns [{:name :root :files}].
    Falls back to recursive scan if no build files found."
@@ -292,12 +314,13 @@
     (if (seq by-root)
       (->> by-root
            (map (fn [[root files]]
-                  (let [src-paths (distinct (mapcat extract-source-paths files))
+                  (let [src-paths (distinct (map #(str (fs/normalize %)) (mapcat extract-source-paths files)))
                         root-path (fs/path root)
                         clj-files (->> src-paths
                                        (mapcat #(find-clj-files (fs/path root %)))
                                        (map str)
-                                       distinct
+                                       sort
+                                       one-spelling-per-file
                                        sort
                                        vec)]
                     {:name (str (fs/file-name root-path))
