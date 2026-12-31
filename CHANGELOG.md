@@ -26,6 +26,11 @@ is cut.
 
 ### Fixed
 
+- `:ls` and the other forward-reference reads accept large files. They kept 1 MiB of clj-kondo output, so the
+  analysis of a 4,500-line namespace was cut and refused as "invalid JSON". The limit is now 64 MiB, and output
+  over the limit refuses as `:forward-reference-analysis-truncated`. Binding analysis (`rename_binding`) has the
+  same limit, refuses as `:binding-analysis-truncated`, and accepts clj-kondo exits 2 and 3 as `:ls` does.
+
 - Receipt and refusal wording no longer contradicts its own numbers: a
   one-arm multimethod says "1 defmethod arm shares", a basis whose pattern
   matched nothing says so instead of claiming "all 0 matched sites

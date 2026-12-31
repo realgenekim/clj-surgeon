@@ -7,6 +7,14 @@
   (:import
    (java.lang ProcessHandle)))
 
+(def kondo-finished-exits
+  "clj-kondo exits 0 when clean, 2 with warnings and 3 with errors. In all three the analysis on stdout is complete."
+  #{0 2 3})
+
+(def kondo-output-limit
+  "Bytes of clj-kondo stdout to keep. At 1 MiB the analysis of a 4,500-line namespace was cut."
+  (* 64 1024 1024))
+
 (def ^:dynamic *clj-kondo-lock-path*
   "Override only for isolated tests. The default lock is shared across projects."
   nil)
