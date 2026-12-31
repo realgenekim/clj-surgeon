@@ -288,6 +288,20 @@
       (finally
         (fs/delete-tree tmp-dir)))))
 
+(deftest test-integration-several-build-files-in-one-root
+  (let [tmp-dir (str (fs/create-temp-dir {:prefix "ls-tree-test"}))]
+    (try
+      (doseq [[path text] {"deps.edn" "{:paths [\"src\"]}"
+                           "bb.edn" "{:paths [\"script\"]}"
+                           "src/a/core.clj" "(ns a.core)\n(defn main-fn [] 1)\n"
+                           "script/a/tasks.clj" "(ns a.tasks)\n(defn task-fn [] 1)\n"}]
+        (fs/create-dirs (fs/parent (fs/path tmp-dir path)))
+        (spit (str (fs/path tmp-dir path)) text))
+      (let [result (core/run-ls-tree {:dir tmp-dir})]
+        (is (= 1 (count (re-seq #"main-fn" result))))
+        (is (= 1 (count (re-seq #"task-fn" result)))))
+      (finally (fs/delete-tree tmp-dir)))))
+
 (deftest test-integration-no-deps-edn-fallback
   (let [tmp-dir (str (fs/create-temp-dir {:prefix "ls-tree-test"}))]
     (try

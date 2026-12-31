@@ -287,17 +287,17 @@
   [dir]
   (let [dir (fs/path dir)
         build-files (find-build-files dir)
-        ;; Group by project root, keep first build file per root
+        ;; Group by project root; a root can hold deps.edn, bb.edn and project.clj together
         by-root (group-by #(str (fs/parent %)) build-files)]
     (if (seq by-root)
       (->> by-root
            (map (fn [[root files]]
-                  (let [build-file (first files)
-                        src-paths (extract-source-paths build-file)
+                  (let [src-paths (distinct (mapcat extract-source-paths files))
                         root-path (fs/path root)
                         clj-files (->> src-paths
                                        (mapcat #(find-clj-files (fs/path root %)))
                                        (map str)
+                                       distinct
                                        sort
                                        vec)]
                     {:name (str (fs/file-name root-path))
