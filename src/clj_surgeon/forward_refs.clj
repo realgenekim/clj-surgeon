@@ -30,7 +30,7 @@
   "Admit completed clj-kondo analysis: exit 0 means no findings, 2 warnings,
   and 3 errors. Lint findings do not invalidate the analysis output."
   [result]
-  (when-not (and (:finished? result) (contains? #{0 2 3} (:exit result)))
+  (when-not (and (:finished? result) (contains? process-env/kondo-finished-exits (:exit result)))
     (throw (ex-info "Forward-reference analysis failed"
                     {:error-type :forward-reference-analysis-failed
                      :exit (:exit result)
@@ -49,6 +49,10 @@
                     {:error-type :analyzer-authority-unverified
                      :admission (:admission result)})))
   (admit-analysis-result result)
+  (when (:out-truncated result)
+    (throw (ex-info "Forward-reference analysis output exceeds the output limit"
+                    {:error-type :forward-reference-analysis-truncated
+                     :limit process-env/kondo-output-limit})))
   (let [invalid (fn [error]
                   (throw (ex-info "Forward-reference analyzer returned invalid JSON"
                                   {:error-type :forward-reference-analysis-invalid
@@ -73,7 +77,7 @@
                     :cwd (or (project-root-for file fs/exists?)
                              (System/getProperty "user.dir"))
                     :timeout-ms 120000
-                    :visible-byte-limit (* 1024 1024)})
+                    :visible-byte-limit process-env/kondo-output-limit})
                  (catch Exception error
                    (throw (ex-info
                             "Forward-reference analyzer authority is unavailable"

@@ -24,6 +24,7 @@
    [clj-surgeon.insertion-gap-test]
    [clj-surgeon.install-test]
    [clj-surgeon.intent-transaction-test]
+   [clj-surgeon.kondo-output-test]
    [clj-surgeon.lens-query-test]
    [clj-surgeon.ls-tree-test]
    [clj-surgeon.move-dependency-test]
@@ -69,6 +70,7 @@
                    'clj-surgeon.structural-lens-test
                    'clj-surgeon.syntax-var-refs-test
                    'clj-surgeon.usage-log-test
+                   'clj-surgeon.kondo-output-test
                    'clj-surgeon.lens-query-test
                    'clj-surgeon.cljc.merge-test
                    'clj-surgeon.cljc.split-test
